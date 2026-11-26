@@ -1,0 +1,36 @@
+"""Репозиторий сдач. Интерфейс — Protocol; в ЛР 1 достаточно in-memory реализации."""
+
+from __future__ import annotations
+
+from typing import Protocol
+
+from .models import Submission
+
+
+class SubmissionRepository(Protocol):
+    def get(self, submission_id: str) -> Submission | None: ...
+
+    def add(self, submission: Submission) -> None: ...
+
+    def all(self) -> list[Submission]: ...
+
+    def __len__(self) -> int: ...
+
+
+class InMemorySubmissionRepository:
+    def __init__(self) -> None:
+        self._items: dict[str, Submission] = {}
+
+    def get(self, submission_id: str) -> Submission | None:
+        return self._items.get(submission_id)
+
+    def add(self, submission: Submission) -> None:
+        if submission.submission_id in self._items:
+            raise ValueError(f"submission_id {submission.submission_id!r} уже существует")
+        self._items[submission.submission_id] = submission
+
+    def all(self) -> list[Submission]:
+        return list(self._items.values())
+
+    def __len__(self) -> int:
+        return len(self._items)

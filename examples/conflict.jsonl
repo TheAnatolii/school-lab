@@ -1,0 +1,1 @@
+{"schema_version": 1, "submission_id": "sub-001", "student_id": "student-001", "assignment_id": "assignment-01", "submitted_at": "2026-09-01T10:01:00+03:00", "text": "Учебное решение с пояснением алгоритма.", "code": "def solve(values):\n    return 0\n", "template_id": "template-01", "ai_declaration": {"used": false, "tool": null, "purpose": null, "verified_by_student": true}}

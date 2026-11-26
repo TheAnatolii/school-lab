@@ -1,0 +1,23 @@
+{
+  "assignments": [
+    {
+      "assignment_id": "assignment-01",
+      "title": "Сумма квадратов неотрицательных значений",
+      "requirements": [
+        {
+          "id": "R1",
+          "description": "Есть функция solve",
+          "keywords": [
+            "def solve("
+          ]
+        },
+        {
+          "id": "R2",
+          "description": "Корректный алгоритм и объяснение",
+          "keywords": []
+        }
+      ],
+      "allowed_template": "from typing import Iterable\n"
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "environment": {
+    "platform": "macOS-26.3-arm64-arm-64bit",
+    "processor": "arm",
+    "python": "3.12.16",
+    "threads_per_library": 1
+  },
+  "medians": [
+    {
+      "index_seconds": 0.09040695799922105,
+      "peak_python_mib": 0.8711280822753906,
+      "peak_rss_mib": 115.171875,
+      "size": 100,
+      "tfidf_topk_seconds": 0.024748166993958876,
+      "token_topk_seconds": 0.006517792004160583,
+      "wall_seconds": 0.12167291699734051
+    },
+    {
+      "index_seconds": 0.9006549170007929,
+      "peak_python_mib": 8.252259254455566,
+      "peak_rss_mib": 131.3125,
+      "size": 1000,
+      "tfidf_topk_seconds": 0.2559051249991171,
+      "token_topk_seconds": 0.06466441598604433,
+      "wall_seconds": 1.2155499170039548
+    },
+    {
+      "index_seconds": 4.486798540994641,
+      "peak_python_mib": 40.449153900146484,
+      "peak_rss_mib": 217.09375,
+      "size": 5000,
+      "tfidf_topk_seconds": 1.2230458750127582,
+      "token_topk_seconds": 0.31512783298967406,
+      "wall_seconds": 6.036842540997895
+    }
+  ],
+  "memory": "RSS process high water; tracemalloc includes pipeline/index Python allocations; not constant memory",
+  "profile": "Wed Dec  2 21:35:42 2026    out/performance/profile.pstats\n\n         5580979 function calls (5510968 primitive calls) in 12.584 seconds\n\n   Ordered by: cumulative time\n   List reduced from 353 to 30 due to restriction <30>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.016    0.016    9.946    9.946 service.py:40(__init__)\n     5001    0.023    0.000    8.581    0.002 features.py:107(stream_features)\n     5000    4.613    0.001    7.678    0.002 features.py:65(extract_features)\n        2    0.000    0.000    2.779    1.390 service.py:114(top_k)\n        2    0.018    0.009    2.779    1.390 heapq.py:463(nsmallest)\n    10000    0.016    0.000    2.758    0.000 service.py:120(<genexpr>)\n     9998    0.289    0.000    2.738    0.000 service.py:72(compare)\n     4999    0.012    0.000    1.367    0.000 methods.py:69(cosine)\n    19999    0.249    0.000    1.236    0.000 _compressed.py:30(__init__)\n     5000    0.057    0.000    1.201    0.000 _index.py:29(__getitem__)\n     4999    0.004    0.000    1.158    0.000 _base.py:511(multiply)\n     4999    0.011    0.000    1.140    0.000 _compressed.py:263(_multiply_2d_with_broadcasting)\n    19998    0.008    0.000    1.046    0.000 hashing.py:10(canonical_json)\n    19998    0.046    0.000    1.038    0.000 __init__.py:183(dumps)\n    19998    0.030    0.000    0.989    0.000 encoder.py:183(encode)\n     4999    0.100    0.000    0.971    0.000 _compressed.py:1203(_binopt)\n    19998    0.944    0.000    0.944    0.000 encoder.py:205(iterencode)\n    14998    0.015    0.000    0.864    0.000 hashing.py:20(hash_config)\n     5000    0.347    0.000    0.659    0.000 parsing.py:60(parse_submission)\n   278974    0.628    0.000    0.628    0.000 {method 'append' of 'list' objects}\n     5000    0.002    0.000    0.601    0.000 _csr.py:236(_get_intXslice)\n     5000    0.037    0.000    0.599    0.000 _compressed.py:709(_get_submatrix)\n     5000    0.005    0.000    0.536    0.000 ast.py:34(parse)\n     5000    0.531    0.000    0.531    0.000 {built-in method builtins.compile}\n     5000    0.330    0.000    0.508    0.000 _index.py:298(_validate_indices)\n    19999    0.199    0.000    0.470    0.000 _compressed.py:166(check_format)\n   238713    0.306    0.000    0.469    0.000 tokenize.py:577(_generate_tokens_from_c_tokenizer)\n   288967    0.390    0.000    0.435    0.000 {built-in method builtins.any}\n     5000    0.005    0.000    0.425    0.000 models.py:32(content_hash)\n    14999    0.023    0.000    0.415    0.000 _base.py:1695(_get_index_dtype)\n\n\n",
+  "repeats": 3,
+  "samples": [
+    {
+      "all_pairs_if_requested": 4950,
+      "candidate_comparisons_per_method": 99,
+      "index_seconds": 0.0893285409983946,
+      "peak_python_mib": 0.8711280822753906,
+      "peak_rss_mib": 115.171875,
+      "profiled": false,
+      "repeat": 0,
+      "size": 100,
+      "tfidf_topk_seconds": 0.02468541699636262,
+      "token_topk_seconds": 0.00648537500819657,
+      "topk_sizes": [
+        5,
+        5
+      ],
+      "wall_seconds": 0.12049933300295379
+    },
+    {
+      "all_pairs_if_requested": 4950,
+      "candidate_comparisons_per_method": 99,
+      "index_seconds": 0.0911482499941485,
+      "peak_python_mib": 0.8709487915039062,
+      "peak_rss_mib": 115.203125,
+      "profiled": false,
+      "repeat": 1,
+      "size": 100,
+      "tfidf_topk_seconds": 0.02530445798765868,
+      "token_topk_seconds": 0.006580375003977679,
+      "topk_sizes": [
+        5,
+        5
+      ],
+      "wall_seconds": 0.12303308298578486
+    },
+    {
+      "all_pairs_if_requested": 4950,
+      "candidate_comparisons_per_method": 99,
+      "index_seconds": 0.09040695799922105,
+      "peak_python_mib": 0.8712368011474609,
+      "peak_rss_mib": 115.125,
+      "profiled": false,
+      "repeat": 2,
+      "size": 100,
+      "tfidf_topk_seconds": 0.024748166993958876,
+      "token_topk_seconds": 0.006517792004160583,
+      "topk_sizes": [
+        5,
+        5
+      ],
+      "wall_seconds": 0.12167291699734051
+    },
+    {
+      "all_pairs_if_requested": 499500,
+      "candidate_comparisons_per_method": 999,
+      "index_seconds": 0.9029760420089588,
+      "peak_python_mib": 8.253288269042969,
+      "peak_rss_mib": 131.3125,
+      "profiled": false,
+      "repeat": 0,
+      "size": 1000,
+      "tfidf_topk_seconds": 0.24790945900895167,
+      "token_topk_seconds": 0.06466441598604433,
+      "topk_sizes": [
+        5,
+        5
+      ],
+      "wall_seconds": 1.2155499170039548
+    },
+    {
+      "all_pairs_if_requested": 499500,
+      "candidate_comparisons_per_method": 999,
+      "index_seconds": 0.9006549170007929,
+      "peak_python_mib": 8.246715545654297,
+      "peak_rss_mib": 131.15625,
+      "profiled": false,
+      "repeat": 1,
+      "size": 1000,
+      "tfidf_topk_seconds": 0.2571707909955876,
+      "token_topk_seconds": 0.06204312499903608,
+      "topk_sizes": [
+        5,
+        5
+      ],
+      "wall_seconds": 1.2198688329954166
+    },
+    {
+      "all_pairs_if_requested": 499500,
+      "candidate_comparisons_per_method": 999,
+      "index_seconds": 0.8810912500048289,
+      "peak_python_mib": 8.252259254455566,
+      "peak_rss_mib": 131.421875,
+      "profiled": false,
+      "repeat": 2,
+      "size": 1000,
+      "tfidf_topk_seconds": 0.2559051249991171,
+      "token_topk_seconds": 0.07006320799700916,
+      "topk_sizes": [
+        5,
+        5
+      ],
+      "wall_seconds": 1.2070595830009552
+    },
+    {
+      "all_pairs_if_requested": 12497500,
+      "candidate_comparisons_per_method": 4999,
+      "index_seconds": 4.467122332993313,
+      "peak_python_mib": 40.449153900146484,
+      "peak_rss_mib": 217.09375,
+      "profiled": false,
+      "repeat": 0,
+      "size": 5000,
+      "tfidf_topk_seconds": 1.1950234579999233,
+      "token_topk_seconds": 0.3077204170112964,
+      "topk_sizes": [
+        5,
+        5
+      ],
+      "wall_seconds": 5.969866208004532
+    },
+    {
+      "all_pairs_if_requested": 12497500,
+      "candidate_comparisons_per_method": 4999,
+      "index_seconds": 4.486798540994641,
+      "peak_python_mib": 40.44194316864014,
+      "peak_rss_mib": 216.890625,
+      "profiled": false,
+      "repeat": 1,
+      "size": 5000,
+      "tfidf_topk_seconds": 1.2283003329939675,
+      "token_topk_seconds": 0.3217436670092866,
+      "topk_sizes": [
+        5,
+        5
+      ],
+      "wall_seconds": 6.036842540997895
+    },
+    {
+      "all_pairs_if_requested": 12497500,
+      "candidate_comparisons_per_method": 4999,
+      "index_seconds": 4.535092709003948,
+      "peak_python_mib": 40.452759742736816,
+      "peak_rss_mib": 217.53125,
+      "profiled": false,
+      "repeat": 2,
+      "size": 5000,
+      "tfidf_topk_seconds": 1.2230458750127582,
+      "token_topk_seconds": 0.31512783298967406,
+      "topk_sizes": [
+        5,
+        5
+      ],
+      "wall_seconds": 6.07326641700638
+    }
+  ],
+  "seed": 42,
+  "workload": "JSONL read/validate/features/full index and one top-5 query per method; serial"
+}

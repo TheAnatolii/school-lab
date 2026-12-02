@@ -1,0 +1,6050 @@
+[
+  {
+    "derivation_relation": true,
+    "left_id": "f00-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f00-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f00-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f00-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f00-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f00-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f01-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f01-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f01-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f01-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f02-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f02-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f02-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f02-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f03-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f03-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f03-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f03-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-0-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-1-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-2-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-3-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f00-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f00-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f00-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f00-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f01-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f01-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f01-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f01-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f02-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f02-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f02-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f02-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f03-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f03-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f03-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f03-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-0-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-1-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-2-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-3-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f00-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f00-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f01-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f01-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f01-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f01-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f02-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f02-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f02-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f02-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f03-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f03-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f03-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f03-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-0-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-1-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-2-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-3-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f01-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f01-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f01-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f01-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f02-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f02-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f02-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f02-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f03-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f03-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f03-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f03-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-0-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-1-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-2-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f00-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-3-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f01-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f01-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f01-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f01-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f01-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f01-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f02-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f02-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f02-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f02-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f03-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f03-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f03-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f03-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-0-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-1-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-2-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-3-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f01-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f01-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f01-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f01-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f02-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f02-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f02-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f02-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f03-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f03-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f03-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f03-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-0-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-1-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-2-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-3-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f01-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f01-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f02-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f02-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f02-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f02-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f03-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f03-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f03-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f03-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-0-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-1-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-2-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-3-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f02-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f02-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f02-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f02-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f03-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f03-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f03-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f03-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-0-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-1-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-2-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f01-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-3-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f02-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f02-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f02-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f02-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f02-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f02-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f03-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f03-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f03-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f03-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-0-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-1-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-2-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-3-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f02-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f02-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f02-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f02-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f03-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f03-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f03-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f03-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-0-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-1-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-2-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-3-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f02-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f02-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f03-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f03-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f03-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f03-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-0-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-1-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-2-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-3-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f03-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f03-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f03-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f03-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-0-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-1-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-2-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f02-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-3-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f03-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f03-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f03-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f03-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f03-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f03-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f03-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f03-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f03-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f03-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f03-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f03-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f03-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f03-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f03-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-0-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f03-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-1-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f03-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-2-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f03-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-3-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f03-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f03-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f03-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f03-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f03-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f03-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f03-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f03-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f03-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f03-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f03-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f03-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f03-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-0-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f03-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-1-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f03-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-2-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f03-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-3-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f03-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f03-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f03-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f03-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f03-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f03-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f03-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f03-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f03-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f03-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f03-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-0-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f03-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-1-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f03-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-2-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f03-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-3-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f03-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f03-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f03-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f03-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f03-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f03-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f03-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f03-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f03-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-0-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f03-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-1-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f03-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-2-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f03-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-3-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f04-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f04-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f04-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f04-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f04-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f04-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f04-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f04-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-0-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f04-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-1-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f04-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-2-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f04-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-3-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f04-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f04-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f04-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f04-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f04-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f04-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f04-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-0-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f04-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-1-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f04-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-2-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f04-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-3-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f04-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f04-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f04-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f04-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f04-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f04-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f04-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-0-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f04-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-1-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f04-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-2-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f04-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-3-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f04-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f04-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f04-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f04-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f04-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-0-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f04-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-1-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f04-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-2-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f04-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-3-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f05-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-copy",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f05-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f05-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f05-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-0-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f05-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-1-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f05-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-2-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f05-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-3-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f05-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-format",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f05-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f05-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-0-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f05-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-1-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f05-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-2-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f05-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-3-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f05-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f05-rename",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f05-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-0-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f05-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-1-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f05-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-2-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f05-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-3-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f05-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-0-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f05-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-1-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f05-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-2-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f05-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-3-base",
+    "split": "tune",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f06-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f06-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f06-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f06-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f06-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f06-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f07-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f07-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f07-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f07-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f08-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f08-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f08-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f08-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f09-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f09-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f09-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f09-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-0-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-1-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-2-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-3-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f06-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f06-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f06-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f06-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f07-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f07-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f07-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f07-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f08-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f08-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f08-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f08-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f09-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f09-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f09-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f09-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-0-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-1-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-2-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-3-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f06-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f06-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f07-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f07-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f07-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f07-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f08-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f08-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f08-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f08-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f09-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f09-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f09-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f09-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-0-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-1-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-2-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-3-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f07-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f07-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f07-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f07-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f08-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f08-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f08-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f08-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f09-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f09-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f09-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f09-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-0-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-1-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-2-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f06-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-3-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f07-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f07-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f07-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f07-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f07-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f07-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f08-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f08-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f08-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f08-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f09-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f09-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f09-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f09-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-0-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-1-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-2-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-3-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f07-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f07-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f07-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f07-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f08-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f08-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f08-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f08-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f09-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f09-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f09-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f09-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-0-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-1-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-2-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-3-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f07-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f07-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f08-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f08-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f08-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f08-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f09-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f09-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f09-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f09-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-0-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-1-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-2-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-3-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f08-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f08-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f08-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f08-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f09-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f09-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f09-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f09-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-0-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-1-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-2-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f07-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-3-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f08-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f08-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f08-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f08-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f08-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f08-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f09-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f09-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f09-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f09-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-0-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-1-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-2-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-3-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f08-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f08-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f08-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f08-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f09-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f09-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f09-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f09-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-0-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-1-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-2-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-3-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f08-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f08-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f09-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f09-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f09-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f09-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-0-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-1-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-2-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-3-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f09-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f09-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f09-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f09-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-0-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-1-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-2-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f08-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-3-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f09-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f09-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f09-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f09-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f09-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f09-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f09-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f09-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f09-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f09-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f09-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f09-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f09-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f09-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f09-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-0-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f09-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-1-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f09-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-2-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f09-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-3-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f09-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f09-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f09-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f09-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f09-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f09-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f09-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f09-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f09-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f09-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f09-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f09-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f09-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-0-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f09-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-1-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f09-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-2-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f09-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-3-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f09-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f09-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f09-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f09-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f09-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f09-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f09-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f09-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f09-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f09-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f09-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-0-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f09-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-1-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f09-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-2-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f09-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-3-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f09-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f09-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f09-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f09-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f09-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f09-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f09-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f09-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f09-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-0-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f09-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-1-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f09-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-2-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f09-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-3-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f10-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f10-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f10-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f10-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f10-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f10-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f10-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f10-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-0-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f10-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-1-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f10-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-2-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f10-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-3-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f10-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f10-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f10-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f10-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f10-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f10-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f10-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-0-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f10-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-1-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f10-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-2-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f10-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-3-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f10-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f10-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f10-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f10-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f10-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f10-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f10-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-0-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f10-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-1-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f10-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-2-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f10-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-3-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f10-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f10-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f10-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f10-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f10-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-0-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f10-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-1-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f10-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-2-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f10-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-3-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f11-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-copy",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f11-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f11-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f11-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-0-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f11-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-1-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f11-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-2-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f11-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-3-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f11-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-format",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f11-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f11-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-0-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f11-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-1-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f11-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-2-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f11-copy",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-3-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": true,
+    "left_id": "f11-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "f11-rename",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f11-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-0-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f11-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-1-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f11-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-2-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f11-format",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-3-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f11-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-0-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f11-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-1-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f11-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-2-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "f11-rename",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-3-base",
+    "split": "eval",
+    "template_only": false
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "tune-template-0-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-1-base",
+    "split": "tune",
+    "template_only": true
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "tune-template-0-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-2-base",
+    "split": "tune",
+    "template_only": true
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "tune-template-0-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-3-base",
+    "split": "tune",
+    "template_only": true
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "tune-template-1-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-2-base",
+    "split": "tune",
+    "template_only": true
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "tune-template-1-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-3-base",
+    "split": "tune",
+    "template_only": true
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "tune-template-2-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "tune-template-3-base",
+    "split": "tune",
+    "template_only": true
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "eval-template-0-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-1-base",
+    "split": "eval",
+    "template_only": true
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "eval-template-0-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-2-base",
+    "split": "eval",
+    "template_only": true
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "eval-template-0-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-3-base",
+    "split": "eval",
+    "template_only": true
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "eval-template-1-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-2-base",
+    "split": "eval",
+    "template_only": true
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "eval-template-1-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-3-base",
+    "split": "eval",
+    "template_only": true
+  },
+  {
+    "derivation_relation": false,
+    "left_id": "eval-template-2-base",
+    "origin": "known synthetic lineage; independent roots may implement related algorithms",
+    "right_id": "eval-template-3-base",
+    "split": "eval",
+    "template_only": true
+  }
+]

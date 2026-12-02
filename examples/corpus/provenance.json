@@ -1,0 +1,562 @@
+[
+  {
+    "assignment_id": "sequences",
+    "family_id": "f00",
+    "origin": "synthetic authored fixture, scripts/generate_corpus.py; no student data",
+    "parent_id": null,
+    "split": "tune",
+    "submission_id": "f00-base",
+    "template_only_source": false,
+    "variant": "base"
+  },
+  {
+    "assignment_id": "sequences",
+    "family_id": "f00",
+    "origin": "synthetic authored fixture, scripts/generate_corpus.py; no student data",
+    "parent_id": "f00-base",
+    "split": "tune",
+    "submission_id": "f00-copy",
+    "template_only_source": false,
+    "variant": "copy"
+  },
+  {
+    "assignment_id": "sequences",
+    "family_id": "f00",
+    "origin": "synthetic authored fixture, scripts/generate_corpus.py; no student data",
+    "parent_id": "f00-base",
+    "split": "tune",
+    "submission_id": "f00-format",
+    "template_only_source": false,
+    "variant": "format"
+  },
+  {
+    "assignment_id": "sequences",
+    "family_id": "f00",
+    "origin": "synthetic authored fixture, scripts/generate_corpus.py; no student data",
+    "parent_id": "f00-base",
+    "split": "tune",
+    "submission_id": "f00-rename",
+    "template_only_source": false,
+    "variant": "rename"
+  },
+  {
+    "assignment_id": "sequences",
+    "family_id": "f01",
+    "origin": "synthetic authored fixture, scripts/generate_corpus.py; no student data",
+    "parent_id": null,
+    "split": "tune",
+    "submission_id": "f01-base",
+    "template_only_source": false,
+    "variant": "base"
+  },
+  {
+    "assignment_id": "sequences",
+    "family_id": "f01",
+    "origin": "synthetic authored fixture, scripts/generate_corpus.py; no student data",
+    "parent_id": "f01-base",
+    "split": "tune",
+    "submission_id": "f01-copy",
+    "template_only_source": false,
+    "variant": "copy"
+  },
+  {
+    "assignment_id": "sequences",
+    "family_id": "f01",
+    "origin": "synthetic authored fixture, scripts/generate_corpus.py; no student data",
+    "parent_id": "f01-base",
+    "split": "tune",
+    "submission_id": "f01-format",
+    "template_only_source": false,
+    "variant": "format"
+  },
+  {
+    "assignment_id": "sequences",
+    "family_id": "f01",
+    "origin": "synthetic authored fixture, scripts/generate_corpus.py; no student data",
+    "parent_id": "f01-base",
+    "split": "tune",
+    "submission_id": "f01-rename",
+    "template_only_source": false,
+    "variant": "rename"
+  },
+  {
+    "assignment_id": "sequences",
+    "family_id": "f02",
+    "origin": "synthetic authored fixture, scripts/generate_corpus.py; no student data",
+    "parent_id": null,
+    "split": "tune",
+    "submission_id": "f02-base",
+    "template_only_source": false,
+    "variant": "base"
+  },
+  {
+    "assignment_id": "sequences",
+    "family_id": "f02",
+    "origin": "synthetic authored fixture, scripts/generate_corpus.py; no student data",
+    "parent_id": "f02-base",
+    "split": "tune",
+    "submission_id": "f02-copy",
+    "template_only_source": false,
+    "variant": "copy"
+  },
+  {
+    "assignment_id": "sequences",
+    "family_id": "f02",
+    "origin": "synthetic authored fixture, scripts/generate_corpus.py; no student data",
+    "parent_id": "f02-base",
+    "split": "tune",
+    "submission_id": "f02-format",
+    "template_only_source": false,
+    "variant": "format"
+  },
+  {
+    "assignment_id": "sequences",
+    "family_id": "f02",
+    "origin": "synthetic authored fixture, scripts/generate_corpus.py; no student data",
+    "parent_id": "f02-base",
+    "split": "tune",
+    "submission_id": "f02-rename",
+    "template_only_source": false,
+    "variant": "rename"
+  },
+  {
+    "assignment_id": "sequences",
+    "family_id": "f03",
+    "origin": "synthetic authored fixture, scripts/generate_corpus.py; no student data",
+    "parent_id": null,
+    "split": "tune",
+    "submission_id": "f03-base",
+    "template_only_source": false,
+    "variant": "base"
+  },
+  {
+    "assignment_id": "sequences",
+    "family_id": "f03",
+    "origin": "synthetic authored fixture, scripts/generate_corpus.py; no student data",
+    "parent_id": "f03-base",
+    "split": "tune",
+    "submission_id": "f03-copy",
+    "template_only_source": false,
+    "variant": "copy"
+  },
+  {
+    "assignment_id": "sequences",
+    "family_id": "f03",
+    "origin": "synthetic authored fixture, scripts/generate_corpus.py; no student data",
+    "parent_id": "f03-base",
+    "split": "tune",
+    "submission_id": "f03-format",
+    "template_only_source": false,
+    "variant": "format"
+  },
+  {
+    "assignment_id": "sequences",
+    "family_id": "f03",
+    "origin": "synthetic authored fixture, scripts/generate_corpus.py; no student data",
+    "parent_id": "f03-base",
+    "split": "tune",
+    "submission_id": "f03-rename",
+    "template_only_source": false,
+    "variant": "rename"
+  },
+  {
+    "assignment_id": "sequences",
+    "family_id": "f04",
+    "origin": "synthetic authored fixture, scripts/generate_corpus.py; no student data",
+    "parent_id": null,
+    "split": "tune",
+    "submission_id": "f04-base",
+    "template_only_source": false,
+    "variant": "base"
+  },
+  {
+    "assignment_id": "sequences",
+    "family_id": "f04",
+    "origin": "synthetic authored fixture, scripts/generate_corpus.py; no student data",
+    "parent_id": "f04-base",
+    "split": "tune",
+    "submission_id": "f04-copy",
+    "template_only_source": false,
+    "variant": "copy"
+  },
+  {
+    "assignment_id": "sequences",
+    "family_id": "f04",
+    "origin": "synthetic authored fixture, scripts/generate_corpus.py; no student data",
+    "parent_id": "f04-base",
+    "split": "tune",
+    "submission_id": "f04-format",
+    "template_only_source": false,
+    "variant": "format"
+  },
+  {
+    "assignment_id": "sequences",
+    "family_id": "f04",
+    "origin": "synthetic authored fixture, scripts/generate_corpus.py; no student data",
+    "parent_id": "f04-base",
+    "split": "tune",
+    "submission_id": "f04-rename",
+    "template_only_source": false,
+    "variant": "rename"
+  },
+  {
+    "assignment_id": "sequences",
+    "family_id": "f05",
+    "origin": "synthetic authored fixture, scripts/generate_corpus.py; no student data",
+    "parent_id": null,
+    "split": "tune",
+    "submission_id": "f05-base",
+    "template_only_source": false,
+    "variant": "base"
+  },
+  {
+    "assignment_id": "sequences",
+    "family_id": "f05",
+    "origin": "synthetic authored fixture, scripts/generate_corpus.py; no student data",
+    "parent_id": "f05-base",
+    "split": "tune",
+    "submission_id": "f05-copy",
+    "template_only_source": false,
+    "variant": "copy"
+  },
+  {
+    "assignment_id": "sequences",
+    "family_id": "f05",
+    "origin": "synthetic authored fixture, scripts/generate_corpus.py; no student data",
+    "parent_id": "f05-base",
+    "split": "tune",
+    "submission_id": "f05-format",
+    "template_only_source": false,
+    "variant": "format"
+  },
+  {
+    "assignment_id": "sequences",
+    "family_id": "f05",
+    "origin": "synthetic authored fixture, scripts/generate_corpus.py; no student data",
+    "parent_id": "f05-base",
+    "split": "tune",
+    "submission_id": "f05-rename",
+    "template_only_source": false,
+    "variant": "rename"
+  },
+  {
+    "assignment_id": "sequences",
+    "family_id": "f06",
+    "origin": "synthetic authored fixture, scripts/generate_corpus.py; no student data",
+    "parent_id": null,
+    "split": "eval",
+    "submission_id": "f06-base",
+    "template_only_source": false,
+    "variant": "base"
+  },
+  {
+    "assignment_id": "sequences",
+    "family_id": "f06",
+    "origin": "synthetic authored fixture, scripts/generate_corpus.py; no student data",
+    "parent_id": "f06-base",
+    "split": "eval",
+    "submission_id": "f06-copy",
+    "template_only_source": false,
+    "variant": "copy"
+  },
+  {
+    "assignment_id": "sequences",
+    "family_id": "f06",
+    "origin": "synthetic authored fixture, scripts/generate_corpus.py; no student data",
+    "parent_id": "f06-base",
+    "split": "eval",
+    "submission_id": "f06-format",
+    "template_only_source": false,
+    "variant": "format"
+  },
+  {
+    "assignment_id": "sequences",
+    "family_id": "f06",
+    "origin": "synthetic authored fixture, scripts/generate_corpus.py; no student data",
+    "parent_id": "f06-base",
+    "split": "eval",
+    "submission_id": "f06-rename",
+    "template_only_source": false,
+    "variant": "rename"
+  },
+  {
+    "assignment_id": "sequences",
+    "family_id": "f07",
+    "origin": "synthetic authored fixture, scripts/generate_corpus.py; no student data",
+    "parent_id": null,
+    "split": "eval",
+    "submission_id": "f07-base",
+    "template_only_source": false,
+    "variant": "base"
+  },
+  {
+    "assignment_id": "sequences",
+    "family_id": "f07",
+    "origin": "synthetic authored fixture, scripts/generate_corpus.py; no student data",
+    "parent_id": "f07-base",
+    "split": "eval",
+    "submission_id": "f07-copy",
+    "template_only_source": false,
+    "variant": "copy"
+  },
+  {
+    "assignment_id": "sequences",
+    "family_id": "f07",
+    "origin": "synthetic authored fixture, scripts/generate_corpus.py; no student data",
+    "parent_id": "f07-base",
+    "split": "eval",
+    "submission_id": "f07-format",
+    "template_only_source": false,
+    "variant": "format"
+  },
+  {
+    "assignment_id": "sequences",
+    "family_id": "f07",
+    "origin": "synthetic authored fixture, scripts/generate_corpus.py; no student data",
+    "parent_id": "f07-base",
+    "split": "eval",
+    "submission_id": "f07-rename",
+    "template_only_source": false,
+    "variant": "rename"
+  },
+  {
+    "assignment_id": "sequences",
+    "family_id": "f08",
+    "origin": "synthetic authored fixture, scripts/generate_corpus.py; no student data",
+    "parent_id": null,
+    "split": "eval",
+    "submission_id": "f08-base",
+    "template_only_source": false,
+    "variant": "base"
+  },
+  {
+    "assignment_id": "sequences",
+    "family_id": "f08",
+    "origin": "synthetic authored fixture, scripts/generate_corpus.py; no student data",
+    "parent_id": "f08-base",
+    "split": "eval",
+    "submission_id": "f08-copy",
+    "template_only_source": false,
+    "variant": "copy"
+  },
+  {
+    "assignment_id": "sequences",
+    "family_id": "f08",
+    "origin": "synthetic authored fixture, scripts/generate_corpus.py; no student data",
+    "parent_id": "f08-base",
+    "split": "eval",
+    "submission_id": "f08-format",
+    "template_only_source": false,
+    "variant": "format"
+  },
+  {
+    "assignment_id": "sequences",
+    "family_id": "f08",
+    "origin": "synthetic authored fixture, scripts/generate_corpus.py; no student data",
+    "parent_id": "f08-base",
+    "split": "eval",
+    "submission_id": "f08-rename",
+    "template_only_source": false,
+    "variant": "rename"
+  },
+  {
+    "assignment_id": "sequences",
+    "family_id": "f09",
+    "origin": "synthetic authored fixture, scripts/generate_corpus.py; no student data",
+    "parent_id": null,
+    "split": "eval",
+    "submission_id": "f09-base",
+    "template_only_source": false,
+    "variant": "base"
+  },
+  {
+    "assignment_id": "sequences",
+    "family_id": "f09",
+    "origin": "synthetic authored fixture, scripts/generate_corpus.py; no student data",
+    "parent_id": "f09-base",
+    "split": "eval",
+    "submission_id": "f09-copy",
+    "template_only_source": false,
+    "variant": "copy"
+  },
+  {
+    "assignment_id": "sequences",
+    "family_id": "f09",
+    "origin": "synthetic authored fixture, scripts/generate_corpus.py; no student data",
+    "parent_id": "f09-base",
+    "split": "eval",
+    "submission_id": "f09-format",
+    "template_only_source": false,
+    "variant": "format"
+  },
+  {
+    "assignment_id": "sequences",
+    "family_id": "f09",
+    "origin": "synthetic authored fixture, scripts/generate_corpus.py; no student data",
+    "parent_id": "f09-base",
+    "split": "eval",
+    "submission_id": "f09-rename",
+    "template_only_source": false,
+    "variant": "rename"
+  },
+  {
+    "assignment_id": "sequences",
+    "family_id": "f10",
+    "origin": "synthetic authored fixture, scripts/generate_corpus.py; no student data",
+    "parent_id": null,
+    "split": "eval",
+    "submission_id": "f10-base",
+    "template_only_source": false,
+    "variant": "base"
+  },
+  {
+    "assignment_id": "sequences",
+    "family_id": "f10",
+    "origin": "synthetic authored fixture, scripts/generate_corpus.py; no student data",
+    "parent_id": "f10-base",
+    "split": "eval",
+    "submission_id": "f10-copy",
+    "template_only_source": false,
+    "variant": "copy"
+  },
+  {
+    "assignment_id": "sequences",
+    "family_id": "f10",
+    "origin": "synthetic authored fixture, scripts/generate_corpus.py; no student data",
+    "parent_id": "f10-base",
+    "split": "eval",
+    "submission_id": "f10-format",
+    "template_only_source": false,
+    "variant": "format"
+  },
+  {
+    "assignment_id": "sequences",
+    "family_id": "f10",
+    "origin": "synthetic authored fixture, scripts/generate_corpus.py; no student data",
+    "parent_id": "f10-base",
+    "split": "eval",
+    "submission_id": "f10-rename",
+    "template_only_source": false,
+    "variant": "rename"
+  },
+  {
+    "assignment_id": "sequences",
+    "family_id": "f11",
+    "origin": "synthetic authored fixture, scripts/generate_corpus.py; no student data",
+    "parent_id": null,
+    "split": "eval",
+    "submission_id": "f11-base",
+    "template_only_source": false,
+    "variant": "base"
+  },
+  {
+    "assignment_id": "sequences",
+    "family_id": "f11",
+    "origin": "synthetic authored fixture, scripts/generate_corpus.py; no student data",
+    "parent_id": "f11-base",
+    "split": "eval",
+    "submission_id": "f11-copy",
+    "template_only_source": false,
+    "variant": "copy"
+  },
+  {
+    "assignment_id": "sequences",
+    "family_id": "f11",
+    "origin": "synthetic authored fixture, scripts/generate_corpus.py; no student data",
+    "parent_id": "f11-base",
+    "split": "eval",
+    "submission_id": "f11-format",
+    "template_only_source": false,
+    "variant": "format"
+  },
+  {
+    "assignment_id": "sequences",
+    "family_id": "f11",
+    "origin": "synthetic authored fixture, scripts/generate_corpus.py; no student data",
+    "parent_id": "f11-base",
+    "split": "eval",
+    "submission_id": "f11-rename",
+    "template_only_source": false,
+    "variant": "rename"
+  },
+  {
+    "assignment_id": "sequences",
+    "family_id": "tune-template-0",
+    "origin": "synthetic authored fixture, scripts/generate_corpus.py; no student data",
+    "parent_id": null,
+    "split": "tune",
+    "submission_id": "tune-template-0-base",
+    "template_only_source": true,
+    "variant": "base"
+  },
+  {
+    "assignment_id": "sequences",
+    "family_id": "tune-template-1",
+    "origin": "synthetic authored fixture, scripts/generate_corpus.py; no student data",
+    "parent_id": null,
+    "split": "tune",
+    "submission_id": "tune-template-1-base",
+    "template_only_source": true,
+    "variant": "base"
+  },
+  {
+    "assignment_id": "sequences",
+    "family_id": "tune-template-2",
+    "origin": "synthetic authored fixture, scripts/generate_corpus.py; no student data",
+    "parent_id": null,
+    "split": "tune",
+    "submission_id": "tune-template-2-base",
+    "template_only_source": true,
+    "variant": "base"
+  },
+  {
+    "assignment_id": "sequences",
+    "family_id": "tune-template-3",
+    "origin": "synthetic authored fixture, scripts/generate_corpus.py; no student data",
+    "parent_id": null,
+    "split": "tune",
+    "submission_id": "tune-template-3-base",
+    "template_only_source": true,
+    "variant": "base"
+  },
+  {
+    "assignment_id": "sequences",
+    "family_id": "eval-template-0",
+    "origin": "synthetic authored fixture, scripts/generate_corpus.py; no student data",
+    "parent_id": null,
+    "split": "eval",
+    "submission_id": "eval-template-0-base",
+    "template_only_source": true,
+    "variant": "base"
+  },
+  {
+    "assignment_id": "sequences",
+    "family_id": "eval-template-1",
+    "origin": "synthetic authored fixture, scripts/generate_corpus.py; no student data",
+    "parent_id": null,
+    "split": "eval",
+    "submission_id": "eval-template-1-base",
+    "template_only_source": true,
+    "variant": "base"
+  },
+  {
+    "assignment_id": "sequences",
+    "family_id": "eval-template-2",
+    "origin": "synthetic authored fixture, scripts/generate_corpus.py; no student data",
+    "parent_id": null,
+    "split": "eval",
+    "submission_id": "eval-template-2-base",
+    "template_only_source": true,
+    "variant": "base"
+  },
+  {
+    "assignment_id": "sequences",
+    "family_id": "eval-template-3",
+    "origin": "synthetic authored fixture, scripts/generate_corpus.py; no student data",
+    "parent_id": null,
+    "split": "eval",
+    "submission_id": "eval-template-3-base",
+    "template_only_source": true,
+    "variant": "base"
+  }
+]

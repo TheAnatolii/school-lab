@@ -1,0 +1,32 @@
+{
+  "dataset_hash": "41dbf865c04244bd7c9513d3721e58b3213750fa3ae585180992ded5e5c906a3",
+  "families": {
+    "eval": [
+      "eval-template-0",
+      "eval-template-1",
+      "eval-template-2",
+      "eval-template-3",
+      "f06",
+      "f07",
+      "f08",
+      "f09",
+      "f10",
+      "f11"
+    ],
+    "tune": [
+      "f00",
+      "f01",
+      "f02",
+      "f03",
+      "f04",
+      "f05",
+      "tune-template-0",
+      "tune-template-1",
+      "tune-template-2",
+      "tune-template-3"
+    ]
+  },
+  "policy": "fixed before fitting; no family or parent crosses the split",
+  "seed": 42,
+  "version": "family-split-v1"
+}

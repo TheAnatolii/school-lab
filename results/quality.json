@@ -1,0 +1,471 @@
+{
+  "counts": {
+    "eval_pairs": 378,
+    "submissions": 56,
+    "template_only_pairs": 12,
+    "tune_pairs": 378
+  },
+  "environment": {
+    "packages": {
+      "alembic": "1.20.1",
+      "joblib": "1.6.0",
+      "mlflow-skinny": "3.18.0",
+      "numpy": "2.5.5",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "sqlalchemy": "2.1.9"
+    },
+    "platform": "macOS-26.3-arm64-arm-64bit",
+    "python": "3.12.16"
+  },
+  "error_analysis": [
+    {
+      "analysis": "Переименование разрушает совпадения токенов; производная пропущена.",
+      "analyzer_version": "2.0.0",
+      "category": "renaming",
+      "classifier": 0.6272923257569321,
+      "classifier_prediction": false,
+      "classifier_review_required": false,
+      "derivation_relation": true,
+      "evidence": [
+        {
+          "end_line": 6,
+          "field": "code",
+          "start_line": 5,
+          "submission_id": "f06-base"
+        },
+        {
+          "end_line": 6,
+          "field": "code",
+          "start_line": 5,
+          "submission_id": "f06-rename"
+        }
+      ],
+      "features": [
+        0.030303030303030304,
+        0.2502010329917634,
+        1.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "left_hash": "a971a43046df4e8cb3c61614aa84034778bb5c48af8f00c08c38512d27aa1693",
+      "left_id": "f06-base",
+      "origin": "known synthetic lineage; independent roots may implement related algorithms",
+      "right_hash": "9037a35a63805b50b99c0852a235c058f7a3e7cb946dc848891d1454b54857e1",
+      "right_id": "f06-rename",
+      "split": "eval",
+      "template_evidence": [
+        {
+          "end_line": 3,
+          "field": "code",
+          "start_line": 1,
+          "submission_id": "f06-base"
+        },
+        {
+          "end_line": 3,
+          "field": "code",
+          "start_line": 1,
+          "submission_id": "f06-rename"
+        }
+      ],
+      "template_only": false,
+      "tfidf": 0.2502010329917634,
+      "tfidf_config_hash": "980952dd32e31ee4bc42e428c37b26e24ae2ece628db9a6c9076b137fd22b839",
+      "tfidf_prediction": false,
+      "tfidf_review_required": false,
+      "token": 0.030303030303030304,
+      "token_config_hash": "25a100b81cbda51929edf87274a90a5347089856e0253de7faa49f3232780885",
+      "token_prediction": false,
+      "token_review_required": false
+    },
+    {
+      "analysis": "Общие имена и синтаксис независимых решений дали ложный сигнал.",
+      "analyzer_version": "2.0.0",
+      "category": "independent",
+      "classifier": 0.6734370943450815,
+      "classifier_prediction": true,
+      "classifier_review_required": true,
+      "derivation_relation": false,
+      "evidence": [
+        {
+          "end_line": 4,
+          "field": "code",
+          "start_line": 4,
+          "submission_id": "f06-base"
+        },
+        {
+          "end_line": 4,
+          "field": "code",
+          "start_line": 4,
+          "submission_id": "f11-base"
+        },
+        {
+          "end_line": 6,
+          "field": "code",
+          "start_line": 6,
+          "submission_id": "f06-base"
+        },
+        {
+          "end_line": 5,
+          "field": "code",
+          "start_line": 5,
+          "submission_id": "f11-base"
+        },
+        {
+          "end_line": 4,
+          "field": "code",
+          "start_line": 4,
+          "submission_id": "f06-base"
+        },
+        {
+          "end_line": 4,
+          "field": "code",
+          "start_line": 4,
+          "submission_id": "f11-base"
+        },
+        {
+          "end_line": 6,
+          "field": "code",
+          "start_line": 6,
+          "submission_id": "f06-base"
+        },
+        {
+          "end_line": 5,
+          "field": "code",
+          "start_line": 5,
+          "submission_id": "f11-base"
+        },
+        {
+          "end_line": 4,
+          "field": "code",
+          "start_line": 4,
+          "submission_id": "f06-base"
+        },
+        {
+          "end_line": 4,
+          "field": "code",
+          "start_line": 4,
+          "submission_id": "f11-base"
+        }
+      ],
+      "features": [
+        0.24,
+        0.8062707295355471,
+        0.8421052631578947,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "left_hash": "a971a43046df4e8cb3c61614aa84034778bb5c48af8f00c08c38512d27aa1693",
+      "left_id": "f06-base",
+      "origin": "known synthetic lineage; independent roots may implement related algorithms",
+      "right_hash": "5eaaccca29a6c0df576fa99f8eba3d1c56e5ed6731ce9b139f2a43f09badb0f2",
+      "right_id": "f11-base",
+      "split": "eval",
+      "template_evidence": [
+        {
+          "end_line": 3,
+          "field": "code",
+          "start_line": 1,
+          "submission_id": "f06-base"
+        },
+        {
+          "end_line": 3,
+          "field": "code",
+          "start_line": 1,
+          "submission_id": "f11-base"
+        }
+      ],
+      "template_only": false,
+      "tfidf": 0.8062707295355471,
+      "tfidf_config_hash": "980952dd32e31ee4bc42e428c37b26e24ae2ece628db9a6c9076b137fd22b839",
+      "tfidf_prediction": true,
+      "tfidf_review_required": true,
+      "token": 0.24,
+      "token_config_hash": "25a100b81cbda51929edf87274a90a5347089856e0253de7faa49f3232780885",
+      "token_prediction": true,
+      "token_review_required": true
+    },
+    {
+      "analysis": "Переформатированный разрешённый шаблон не исключён точным поиском строк.",
+      "analyzer_version": "2.0.0",
+      "category": "template",
+      "classifier": 0.9251369408762029,
+      "classifier_prediction": true,
+      "classifier_review_required": true,
+      "derivation_relation": false,
+      "evidence": [
+        {
+          "end_line": 2,
+          "field": "code",
+          "start_line": 2,
+          "submission_id": "eval-template-2-base"
+        },
+        {
+          "end_line": 2,
+          "field": "code",
+          "start_line": 2,
+          "submission_id": "eval-template-3-base"
+        },
+        {
+          "end_line": 2,
+          "field": "code",
+          "start_line": 1,
+          "submission_id": "eval-template-2-base"
+        },
+        {
+          "end_line": 2,
+          "field": "code",
+          "start_line": 1,
+          "submission_id": "eval-template-3-base"
+        },
+        {
+          "end_line": 1,
+          "field": "code",
+          "start_line": 1,
+          "submission_id": "eval-template-2-base"
+        },
+        {
+          "end_line": 1,
+          "field": "code",
+          "start_line": 1,
+          "submission_id": "eval-template-3-base"
+        },
+        {
+          "end_line": 2,
+          "field": "code",
+          "start_line": 1,
+          "submission_id": "eval-template-2-base"
+        },
+        {
+          "end_line": 2,
+          "field": "code",
+          "start_line": 1,
+          "submission_id": "eval-template-3-base"
+        },
+        {
+          "end_line": 1,
+          "field": "code",
+          "start_line": 1,
+          "submission_id": "eval-template-2-base"
+        },
+        {
+          "end_line": 1,
+          "field": "code",
+          "start_line": 1,
+          "submission_id": "eval-template-3-base"
+        }
+      ],
+      "features": [
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "left_hash": "c41b49c685c1563cc7f1b11acedc80fa0f442b44363ec76a4c74b3163aa1e11c",
+      "left_id": "eval-template-2-base",
+      "origin": "known synthetic lineage; independent roots may implement related algorithms",
+      "right_hash": "856149755673f5bf4c704f6030b2372b1163d2ad977edc3164865e2a45a8ac43",
+      "right_id": "eval-template-3-base",
+      "split": "eval",
+      "template_evidence": [],
+      "template_only": true,
+      "tfidf": 1.0,
+      "tfidf_config_hash": "980952dd32e31ee4bc42e428c37b26e24ae2ece628db9a6c9076b137fd22b839",
+      "tfidf_prediction": true,
+      "tfidf_review_required": true,
+      "token": 1.0,
+      "token_config_hash": "25a100b81cbda51929edf87274a90a5347089856e0253de7faa49f3232780885",
+      "token_prediction": true,
+      "token_review_required": true
+    }
+  ],
+  "experiment_version": "similarity-ml-v1",
+  "input_hashes": {
+    "assignments.json": "29c029260e79677fc16a67d0b472de3175cb7eebb8b408587e7ff8c103b8d5aa",
+    "pairs.json": "d5bbf5a67bc1049f95e6f45ac2352f7703577a3c3d550944b5d74c45506057aa",
+    "provenance.json": "f6670b6bd3b225e4c676b925d1925dfae450c587f5ca19fc06f744083a372114",
+    "split.json": "6fcf72fe0290a520265a062c5040a9bfbfb898595b14bcb71b3b776e3b8c62dc",
+    "submissions.jsonl": "7e7d6779dc7d1588748308ab44a9474dfd4225a0179886beeb517d4e1d239eb2"
+  },
+  "limitations": "Synthetic small corpus. Tune fitting and threshold selection share data; tune F1 is optimistic. Pair observations are dependent. No claim about real students or readiness for sanctions.",
+  "metric_policy": "confusion/precision/recall/F1 on defined pairs; abstentions reported separately",
+  "metrics": {
+    "classifier": {
+      "abstained_positive": 0,
+      "confusion_matrix": {
+        "fn": 6,
+        "fp": 40,
+        "tn": 301,
+        "tp": 30
+      },
+      "evaluated": 377,
+      "f1": 0.5660377358490566,
+      "positive_detection_rate_all": 0.8333333333333334,
+      "precision": 0.42857142857142855,
+      "recall": 0.8333333333333334,
+      "review_required_metrics": {
+        "abstained_positive": 0,
+        "confusion_matrix": {
+          "fn": 6,
+          "fp": 41,
+          "tn": 301,
+          "tp": 30
+        },
+        "evaluated": 378,
+        "f1": 0.5607476635514019,
+        "positive_detection_rate_all": 0.8333333333333334,
+        "precision": 0.4225352112676056,
+        "recall": 0.8333333333333334,
+        "total": 378,
+        "undefined_count": 0,
+        "undefined_fraction": 0.0
+      },
+      "total": 378,
+      "undefined_count": 1,
+      "undefined_fraction": 0.0026455026455026454
+    },
+    "tfidf": {
+      "abstained_positive": 0,
+      "confusion_matrix": {
+        "fn": 12,
+        "fp": 89,
+        "tn": 200,
+        "tp": 24
+      },
+      "evaluated": 325,
+      "f1": 0.32214765100671144,
+      "positive_detection_rate_all": 0.6666666666666666,
+      "precision": 0.21238938053097345,
+      "recall": 0.6666666666666666,
+      "review_required_metrics": {
+        "abstained_positive": 0,
+        "confusion_matrix": {
+          "fn": 12,
+          "fp": 142,
+          "tn": 200,
+          "tp": 24
+        },
+        "evaluated": 378,
+        "f1": 0.2376237623762376,
+        "positive_detection_rate_all": 0.6666666666666666,
+        "precision": 0.14457831325301204,
+        "recall": 0.6666666666666666,
+        "total": 378,
+        "undefined_count": 0,
+        "undefined_fraction": 0.0
+      },
+      "total": 378,
+      "undefined_count": 53,
+      "undefined_fraction": 0.1402116402116402
+    },
+    "token": {
+      "abstained_positive": 0,
+      "confusion_matrix": {
+        "fn": 12,
+        "fp": 41,
+        "tn": 300,
+        "tp": 24
+      },
+      "evaluated": 377,
+      "f1": 0.47524752475247534,
+      "positive_detection_rate_all": 0.6666666666666666,
+      "precision": 0.36923076923076925,
+      "recall": 0.6666666666666666,
+      "review_required_metrics": {
+        "abstained_positive": 0,
+        "confusion_matrix": {
+          "fn": 12,
+          "fp": 42,
+          "tn": 300,
+          "tp": 24
+        },
+        "evaluated": 378,
+        "f1": 0.4705882352941177,
+        "positive_detection_rate_all": 0.6666666666666666,
+        "precision": 0.36363636363636365,
+        "recall": 0.6666666666666666,
+        "total": 378,
+        "undefined_count": 0,
+        "undefined_fraction": 0.0
+      },
+      "total": 378,
+      "undefined_count": 1,
+      "undefined_fraction": 0.0026455026455026454
+    }
+  },
+  "params": {
+    "C": 1.0,
+    "class_weight": "balanced",
+    "classifier": "LogisticRegression",
+    "feature_version": "code-tokens-v1",
+    "max_iter": 1000,
+    "ngram_size": 3,
+    "pair_features": [
+      "token_jaccard",
+      "tfidf_cosine",
+      "token_length_ratio",
+      "shared_template",
+      "token_missing",
+      "tfidf_missing"
+    ],
+    "seed": 42,
+    "template_policy": "exclude exact line blocks; report original line ranges",
+    "tfidf": {
+      "analyzer": "token unigram identity",
+      "max_df": 1.0,
+      "min_df": 1,
+      "norm": "l2",
+      "smooth_idf": true,
+      "sublinear_tf": false,
+      "use_idf": true
+    },
+    "tfidf_fit_ids": [
+      "f00-base",
+      "f00-copy",
+      "f00-format",
+      "f00-rename",
+      "f01-base",
+      "f01-copy",
+      "f01-format",
+      "f01-rename",
+      "f02-base",
+      "f02-copy",
+      "f02-format",
+      "f02-rename",
+      "f03-base",
+      "f03-copy",
+      "f03-format",
+      "f03-rename",
+      "f04-base",
+      "f04-copy",
+      "f04-format",
+      "f04-rename",
+      "f05-base",
+      "f05-copy",
+      "f05-format",
+      "f05-rename",
+      "tune-template-0-base",
+      "tune-template-1-base",
+      "tune-template-2-base",
+      "tune-template-3-base"
+    ],
+    "threshold_policy": "max tune F1; highest on ties",
+    "thresholds": {
+      "classifier": 0.6514548202650696,
+      "tfidf": 0.5431008970974157,
+      "token": 0.23076923076923078
+    }
+  },
+  "semantic_hash": "3a04904b1ceb9e2f58cf3022176ee647f8f7d22cbbcbf32b14c59a445c82c218",
+  "source_hashes": {
+    "__init__.py": "6371e8587d2fa53d8165db9e7e1d4ddcba8b87c30e65c14446c46d3cbe34e46e",
+    "experiment.py": "3328faedaa5d981e4853153772fb509f14747fec61d9aac33b7ada906acfed2c",
+    "features.py": "cca83cbdadd69fc7d26b2672b43610579b7f0b9e88984f85114c88fa2c596f21",
+    "methods.py": "400b31d1206d9cfc00e3d25aa48b312d1f31bf421255cd21a1971dcc53af4f58",
+    "service.py": "eea0c717dc2a2493604ab55afd2897a463c8fcf13f294e51f6cd390fa3e4f00a"
+  }
+}

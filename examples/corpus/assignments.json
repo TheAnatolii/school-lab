@@ -1,0 +1,14 @@
+{
+  "assignments": [
+    {
+      "allowed_template": [
+        "from typing import Iterable",
+        "",
+        "COURSE = \"school-lab\""
+      ],
+      "assignment_id": "sequences",
+      "requirements": [],
+      "title": "Учебные операции над последовательностями"
+    }
+  ]
+}

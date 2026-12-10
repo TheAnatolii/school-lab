@@ -8,7 +8,7 @@ from enum import Enum
 from .errors import ErrorCode, Issue
 from .models import Submission
 from .parsing import parse_submission_line
-from .repository import SubmissionRepository
+from .repository import DuplicateSubmissionError, SubmissionRepository
 
 
 class IntakeStatus(str, Enum):
@@ -33,8 +33,15 @@ class IntakeService:
     def submit(self, submission: Submission) -> IntakeResult:
         existing = self._repository.get(submission.submission_id)
         if existing is None:
-            self._repository.add(submission)
-            return IntakeResult(IntakeStatus.ACCEPTED, submission)
+            try:
+                self._repository.add(submission)
+            except DuplicateSubmissionError:
+                # Сдача могла появиться между чтением и вставкой. Удаления исходных версий нет.
+                existing = self._repository.get(submission.submission_id)
+                if existing is None:
+                    raise
+            else:
+                return IntakeResult(IntakeStatus.ACCEPTED, submission)
         if existing.content_hash == submission.content_hash:
             return IntakeResult(IntakeStatus.DUPLICATE, existing)
         issue = Issue(

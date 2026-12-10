@@ -95,6 +95,22 @@ class IncompatibleSchemaError(ConfigError):
     """Версия схемы признаков не поддерживается или не совпадает."""
 
 
+class ModelUnavailableError(SchoolLabError):
+    """Адаптер не смог обратиться к модели."""
+
+
+class QueueFullError(SchoolLabError):
+    """Все места исполнения и ожидания заняты."""
+
+
+class IdempotencyConflictError(SchoolLabError):
+    """Ключ запуска уже использован для другого запроса."""
+
+
+class StateError(SchoolLabError):
+    """Сохранённое состояние не допускает переход или запуск исполнителя."""
+
+
 class UnknownAnalyzerError(SchoolLabError):
     def __init__(self, analyzer_id: str) -> None:
         self.analyzer_id = analyzer_id

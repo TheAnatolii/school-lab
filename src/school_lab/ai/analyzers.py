@@ -124,7 +124,9 @@ def create_baseline_analyzer(config: Mapping[str, object] | None = None) -> Anal
                                 RuleBasedEvaluator(), TemplateFeedbackBuilder())
 
 
-def create_model_stub_analyzer(config: Mapping[str, object] | None = None) -> Analyzer:
+def create_model_stub_analyzer(
+    config: Mapping[str, object] | None = None, *, model: ModelAdapter | None = None,
+) -> Analyzer:
     cfg = AIConfig.from_mapping(config)
     return RequirementsAnalyzer(MODEL_STUB_ID, cfg, DefaultInputPreparer(cfg.feature_schema_version),
-                                StubModelEvaluator(), TemplateFeedbackBuilder())
+                                StubModelEvaluator(model), TemplateFeedbackBuilder())

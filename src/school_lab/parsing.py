@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from collections.abc import Mapping
 from datetime import datetime
 from typing import Any
@@ -15,12 +16,15 @@ REQUIRED_FIELDS = frozenset({
     "text", "code", "template_id", "ai_declaration",
 })
 AI_FIELDS = frozenset({"used", "tool", "purpose", "verified_by_student"})
+_SURROGATE = re.compile(r"[\ud800-\udfff]")
 
 
 def decode_json(line: str) -> object:
     def pairs_hook(pairs: list[tuple[str, object]]) -> dict[str, object]:
         result: dict[str, object] = {}
         for key, value in pairs:
+            if _SURROGATE.search(key):
+                raise FormatError([Issue(ErrorCode.INVALID_JSON, "$", "ключ JSON должен кодироваться в UTF-8")])
             if key in result:
                 raise FormatError([Issue(ErrorCode.INVALID_JSON, key, "повтор ключа JSON")])
             result[key] = value
@@ -51,6 +55,9 @@ def _string(value: object, name: str, issues: list[Issue], *, empty: bool = Fals
         return None
     if not isinstance(value, str):
         issues.append(Issue(ErrorCode.INVALID_TYPE, name, "ожидается строка"))
+        return None
+    if not value.isascii() and _SURROGATE.search(value):
+        issues.append(Issue(ErrorCode.INVALID_TYPE, name, "строка должна кодироваться в UTF-8"))
         return None
     if not empty and not value.strip():
         issues.append(Issue(ErrorCode.EMPTY_VALUE, name, "ожидается непустая строка"))

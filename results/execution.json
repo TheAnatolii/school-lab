@@ -1,0 +1,127 @@
+{
+  "python": "3.12.16",
+  "platform": "macOS-26.3-arm64-arm-64bit",
+  "submissions": [
+    "f00-base",
+    "f00-copy",
+    "f00-format",
+    "f00-rename",
+    "f01-base",
+    "f01-copy",
+    "f01-format",
+    "f01-rename",
+    "f02-base",
+    "f02-copy",
+    "f02-format",
+    "f02-rename",
+    "f03-base",
+    "f03-copy",
+    "f03-format",
+    "f03-rename",
+    "f04-base",
+    "f04-copy",
+    "f04-format",
+    "f04-rename"
+  ],
+  "batch_size": 1,
+  "repeats": 3,
+  "timing": "enqueue, process spawn, model stub, report validation and SQLite commit",
+  "measurements": [
+    {
+      "provider_delay_seconds": 0,
+      "concurrency_limit": 1,
+      "median_wall_seconds": 2.133707625005627,
+      "median_reports_per_second": 9.373355452084143,
+      "total_errors": 0,
+      "samples": [
+        {
+          "wall_seconds": 2.133707625005627,
+          "reports_per_second": 9.373355452084143,
+          "errors": 0
+        },
+        {
+          "wall_seconds": 2.1208958750066813,
+          "reports_per_second": 9.429977320285465,
+          "errors": 0
+        },
+        {
+          "wall_seconds": 2.170715125015704,
+          "reports_per_second": 9.213553528750259,
+          "errors": 0
+        }
+      ]
+    },
+    {
+      "provider_delay_seconds": 0,
+      "concurrency_limit": 3,
+      "median_wall_seconds": 0.8503174580109771,
+      "median_reports_per_second": 23.5206272805254,
+      "total_errors": 0,
+      "samples": [
+        {
+          "wall_seconds": 0.8548744580184575,
+          "reports_per_second": 23.39524805356646,
+          "errors": 0
+        },
+        {
+          "wall_seconds": 0.8503174580109771,
+          "reports_per_second": 23.5206272805254,
+          "errors": 0
+        },
+        {
+          "wall_seconds": 0.8230235420051031,
+          "reports_per_second": 24.300641451002374,
+          "errors": 0
+        }
+      ]
+    },
+    {
+      "provider_delay_seconds": 0.2,
+      "concurrency_limit": 1,
+      "median_wall_seconds": 6.7129925829940476,
+      "median_reports_per_second": 2.9792971990861106,
+      "total_errors": 0,
+      "samples": [
+        {
+          "wall_seconds": 6.760708500019973,
+          "reports_per_second": 2.9582698322137264,
+          "errors": 0
+        },
+        {
+          "wall_seconds": 6.684132124995813,
+          "reports_per_second": 2.9921610803006873,
+          "errors": 0
+        },
+        {
+          "wall_seconds": 6.7129925829940476,
+          "reports_per_second": 2.9792971990861106,
+          "errors": 0
+        }
+      ]
+    },
+    {
+      "provider_delay_seconds": 0.2,
+      "concurrency_limit": 3,
+      "median_wall_seconds": 2.384402790979948,
+      "median_reports_per_second": 8.387844568735952,
+      "total_errors": 0,
+      "samples": [
+        {
+          "wall_seconds": 2.384402790979948,
+          "reports_per_second": 8.387844568735952,
+          "errors": 0
+        },
+        {
+          "wall_seconds": 2.3899300000048243,
+          "reports_per_second": 8.368445937730238,
+          "errors": 0
+        },
+        {
+          "wall_seconds": 2.377880624990212,
+          "reports_per_second": 8.410851154515937,
+          "errors": 0
+        }
+      ]
+    }
+  ]
+}

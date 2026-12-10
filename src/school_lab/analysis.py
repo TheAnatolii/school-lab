@@ -7,11 +7,11 @@
 from __future__ import annotations
 
 from collections.abc import Iterable, Mapping, Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from .assignments import AssignmentProvider
 from .ai.config import AIConfig
-from .contracts import AnalysisContext, AnalysisReport, Analyzer
+from .contracts import AnalysisContext, AnalysisProvenance, AnalysisReport, Analyzer
 from .errors import AnalyzerError, AssignmentNotFoundError, SchoolLabError, UnknownAnalyzerError
 from .models import Submission
 from .registry import AnalyzerRegistry
@@ -31,6 +31,22 @@ class BatchResult:
     failures: list[AnalysisFailure] = field(default_factory=list)
 
 
+@dataclass(frozen=True)
+class PreparedAnalysis:
+    submission: Submission
+    context: AnalysisContext
+    analyzer: Analyzer
+
+    def run(self) -> AnalysisReport:
+        analyzer_id = self.analyzer.analyzer_id
+        try:
+            report = self.analyzer.analyze(self.submission, self.context)
+        except Exception as exc:
+            raise AnalyzerError(analyzer_id, self.submission.submission_id, exc) from exc
+        validate_report(report, self.submission, self.context, analyzer_id, self.analyzer.analyzer_version)
+        return report
+
+
 class AnalysisService:
     def __init__(
         self,
@@ -48,6 +64,11 @@ class AnalysisService:
         self._configs = {analyzer_id: AIConfig.from_mapping(configs.get(analyzer_id)) for analyzer_id in analyzer_ids}
 
     def analyze(self, analyzer_id: str, submission: Submission) -> AnalysisReport:
+        return self.prepare(analyzer_id, submission).run()
+
+    def prepare(
+        self, analyzer_id: str, submission: Submission, provenance: AnalysisProvenance | None = None,
+    ) -> PreparedAnalysis:
         analyzer = self._analyzers.get(analyzer_id)
         if analyzer is None:
             raise UnknownAnalyzerError(analyzer_id)
@@ -58,13 +79,10 @@ class AnalysisService:
         context = AnalysisContext(assignment=assignment, mode=config.mode.value,
                                   config_version=config.config_version,
                                   feature_schema_version=config.feature_schema_version,
-                                  prompt_template_version=config.prompt_template_version)
-        try:
-            report = analyzer.analyze(submission, context)
-        except Exception as exc:
-            raise AnalyzerError(analyzer_id, submission.submission_id, exc) from exc
-        validate_report(report, submission, context, analyzer_id, analyzer.analyzer_version)
-        return report
+                                  prompt_template_version=config.prompt_template_version,
+                                  execution=replace(provenance, analyzer_version=analyzer.analyzer_version)
+                                  if provenance is not None else None)
+        return PreparedAnalysis(submission, context, analyzer)
 
     def analyze_many(self, submissions: Iterable[Submission], analyzer_ids: Sequence[str]) -> BatchResult:
         """Сбой одной пары (сдача, анализатор) не останавливает остальные."""

@@ -1,4 +1,4 @@
-"""Репозиторий сдач. Интерфейс — Protocol; в ЛР 1 достаточно in-memory реализации."""
+"""Интерфейс репозитория сдач и реализация в памяти."""
 
 from __future__ import annotations
 
@@ -17,6 +17,10 @@ class SubmissionRepository(Protocol):
     def __len__(self) -> int: ...
 
 
+class DuplicateSubmissionError(ValueError):
+    """Попытка вставить уже занятый submission_id."""
+
+
 class InMemorySubmissionRepository:
     def __init__(self) -> None:
         self._items: dict[str, Submission] = {}
@@ -26,7 +30,7 @@ class InMemorySubmissionRepository:
 
     def add(self, submission: Submission) -> None:
         if submission.submission_id in self._items:
-            raise ValueError(f"submission_id {submission.submission_id!r} уже существует")
+            raise DuplicateSubmissionError(f"submission_id {submission.submission_id!r} уже существует")
         self._items[submission.submission_id] = submission
 
     def all(self) -> list[Submission]:

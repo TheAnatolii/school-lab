@@ -47,6 +47,10 @@ htmlcov/
 *.sqlite
 *.sqlite3
 *.db
+*.sqlite*-shm
+*.sqlite*-wal
+*.db-shm
+*.db-wal
 
 # Secrets and local configuration (keep shareable templates)
 .env

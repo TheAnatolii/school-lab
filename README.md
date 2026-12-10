@@ -1,8 +1,8 @@
 # school-lab
 
-Приём учебных работ, расширяемые анализаторы и сравнение сходства кода.
+Приём учебных работ, фоновые задания, расширяемые анализаторы и сравнение сходства кода.
 Трек **ML и MLOps**, Python **3.12+**. Это одно приложение: импорт, проверка,
-анализ, поиск похожих сдач и оценка модели используют общие модели и контракты.
+HTTP API, анализ, поиск похожих сдач и оценка модели используют общие модели и контракты.
 Результаты экспериментов и ограничения описаны в [REPORT.md](REPORT.md).
 
 ## Установка
@@ -10,12 +10,13 @@
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
-python -m pip install -e ".[dev,ml]"
+python -m pip install -e ".[api,dev,ml]"
 ```
 
 Все зависимости находятся в локальном `.venv`. Базовые импорт и анализ работают
 на стандартной библиотеке; extra `ml` добавляет scikit-learn и локальный MLflow,
-`dev` — pytest. В Windows окружение активируется командой `.venv\Scripts\activate`.
+`api` — FastAPI и Uvicorn, `dev` — pytest. В Windows окружение активируется
+командой `.venv\Scripts\activate`.
 Для точного повторения среды: `python -m pip install -r requirements.lock`, затем
 `python -m pip install --no-build-isolation --no-deps -e .`.
 
@@ -46,13 +47,15 @@ python scripts/generate_corpus.py
 python scripts/measure.py
 # Отдельный режим измеряет стоимость односдачных анализаторов:
 python scripts/measure.py --analyzers --submissions 1000
+python scripts/measure_execution.py
 ```
 
 `python -m school_lab` эквивалентен `school-lab`. Команды `import`, `analyze`,
 `corpus`, `experiment` и `verify-experiment` выводят один JSON. `similarity` выдаёт
 поток JSONL пар, а сводку и ошибки — в stderr. Коды завершения: **0** — успех,
 **1** — ошибки записей/анализа с частичным результатом, **2** — ошибка источника,
-конфигурации или аргументов. Каждый запуск приёма создаёт репозиторий в памяти.
+конфигурации или аргументов. Пакетные команды CLI принимают переданный JSONL
+в память. Команда `serve` использует постоянное хранилище SQLite.
 
 Для `similarity --method tfidf` укажите в `--fit-path tuning.jsonl` отдельный
 набор настройки. CLI отклоняет общие `submission_id` до обучения, а `experiment`
@@ -60,11 +63,88 @@ python scripts/measure.py --analyzers --submissions 1000
 отличный от всех входных файлов. Порог 0.5 служит для демонстрации. Пороги,
 выбранные на tune, сохраняются в результатах эксперимента.
 
+## HTTP API
+
+Создайте локальный файл доступа с новыми учебными токенами. Профиль студента
+содержит его `id`, профиль преподавателя также перечисляет разрешённые `assignments`.
+
+```bash
+mkdir -p out
+python - <<'PY'
+import json
+import secrets
+from pathlib import Path
+
+profiles = [
+    {"role": "student", "id": "student-001"},
+    {"role": "teacher", "id": "teacher-001", "assignments": ["assignment-01"]},
+]
+with Path("out/auth.json").open("x", encoding="utf-8") as file:
+    json.dump({secrets.token_urlsafe(24): profile for profile in profiles}, file)
+PY
+school-lab serve --assignments examples/assignments.json --auth out/auth.json \
+  --db out/school-lab.sqlite3 --concurrency-limit 3 --queue-limit 32 --timeout 10
+```
+
+Во втором терминале примите синтетическую сдачу, запустите анализ и опросите его.
+
+```bash
+ROOT=http://127.0.0.1:8000
+TOKEN=$(python3 -c 'import json; d=json.load(open("out/auth.json")); print(next(t for t, p in d.items() if p["id"]=="student-001"))')
+head -n 1 examples/submissions.jsonl > out/submission.json
+curl -fsS -X POST "$ROOT/submissions" -H "Authorization: Bearer $TOKEN" \
+  -H 'Content-Type: application/json' --data-binary @out/submission.json
+curl -fsS -X POST "$ROOT/submissions/sub-001/analysis" -H "Authorization: Bearer $TOKEN" \
+  -H 'Content-Type: application/json' -H 'Idempotency-Key: demo-analysis-1' \
+  -d '{"analyzer_id":"model-stub"}' > out/job.json
+JOB=$(python3 -c 'import json; print(json.load(open("out/job.json"))["job_id"])')
+curl -fsS "$ROOT/jobs/$JOB" -H "Authorization: Bearer $TOKEN"
+curl -fsS "$ROOT/submissions/sub-001/reports" -H "Authorization: Bearer $TOKEN"
+```
+
+После `succeeded` отчёт виден владельцу сдачи и преподавателю этого задания.
+Перезапустите `serve` с той же БД и повторите запросы `GET`. Интерфейс OpenAPI
+доступен по `http://127.0.0.1:8000/docs`.
+
+| Маршрут | Результат |
+|---|---|
+| `POST /submissions` | `201` принятая сдача, `200` точный повтор, `409` занятый ID с другим содержимым |
+| `POST /submissions/{id}/analysis` | `202` задание, `409` конфликт ключа, `429` заполненная очередь |
+| `GET /jobs/{id}` | Состояние, номер попытки, время и версия конфигурации |
+| `GET /submissions/{id}/reports` | Сохранённые отчёты с ID соответствующих заданий |
+| `POST /jobs/{id}/cancel` | Итоговое состояние после отмены или состояние уже завершённой попытки |
+
+Студент отправляет только свою сдачу. Студент имеет доступ к своим сдачам,
+преподаватель — к сдачам по разрешённым заданиям. Для чужого ресурса
+API отвечает `404`. Ключ запуска действует в пределах профиля. При повторе
+ключа и той же нагрузки возвращается сохранённое задание, включая
+завершённое или неудачное. Для новой попытки отправьте новый ключ.
+
+Доступны `requirements-baseline`, `model-stub`, `length` и `template`.
+Размер пакета модели фиксирован: одна сдача на вызов. Тайм-аут начинается
+с запуска процесса. Ожидающие задания обслуживаются в порядке поступления.
+Проверяемую отмену выполняемого вызова показывает тест
+`python -m pytest -q tests/test_api.py -k running_cancellation`.
+
+Исполнитель рассчитан на один процесс API на файл SQLite. При штатном выходе
+он завершает отмену оставшихся работ, при старте помечает сохранённые
+`queued` и `running` как `failed` с кодом `interrupted`. История остаётся в БД.
+Учебные токены хранятся в локальном файле, интерфейс по умолчанию слушает loopback.
+
+Подключаемый адаптер реализует существующий `ModelAdapter.generate`.
+Его можно передать в `create_model_stub_analyzer(config, model=...)` через
+фабрику реестра, а версию и ссылку `runs:/<run_id>[/artifact]` — в
+`create_app(..., provenance=...)`. Адаптер должен сериализоваться для
+`spawn`; сетевое соединение можно открывать внутри `generate`.
+Встроенный stub работает локально и сохраняет `null` в поле ссылки MLflow.
+
 ## Структура
 
 | Путь | Назначение |
 |---|---|
 | `src/school_lab/` | общие модели, приём, источники, реестр, CLI |
+| `src/school_lab/api.py`, `auth.py` | HTTP-маршруты и учебный контроль доступа |
+| `src/school_lab/execution.py`, `job.py`, `state.py` | ограниченный исполнитель, состояния и постоянное хранилище |
 | `src/school_lab/analyzers/` | длина и разрешённый шаблон |
 | `src/school_lab/ai/` | подготовка входа, baseline требований, проверяемый model-stub |
 | `src/school_lab/similarity/` | признаки кода, сравнение пар, обучение и проверка модели |
@@ -72,7 +152,7 @@ python scripts/measure.py --analyzers --submissions 1000
 | `examples/` | маленькие примеры импорта, ошибок и конфликтов |
 | `examples/corpus/` | 56 учебных сдач, происхождение, 756 размеченных пар и семейное разбиение |
 | `scripts/` | генерация корпуса и измерения |
-| `results/` | два итоговых файла: качество и производительность |
+| `results/` | качество, производительность сравнения и измерения исполнителя |
 | `out/` | генерируемые модели, MLflow, полные ответы и нагрузочные данные; исключён из Git |
 
 `experiment --corpus ... --out ... --results ...` позволяет изменить пути.
@@ -142,7 +222,7 @@ school-lab experiment
 school-lab verify-experiment
 ```
 
-127 тестов, включая прежние проверки приёма и анализа. Без ML-пакетов 10 проверок
-пропускаются. `requirements.lock` фиксирует среду; MLflow работает с локальными
+Проверки включают приём, анализ, сходство, исполнение, SQLite и доступ к HTTP API.
+Без ML-пакетов 10 проверок пропускаются. `requirements.lock` фиксирует среду; MLflow работает с локальными
 SQLite и артефактами без внешнего сервера. При переносе проекта на другую машину
 эксперимент нужно повторить: его локальные URI содержат абсолютные пути.

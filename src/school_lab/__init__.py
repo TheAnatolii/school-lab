@@ -1,4 +1,4 @@
-"""school-lab: приём сдач и расширяемые анализаторы (ЛР 1, трек ML / AI и MLOps)."""
+"""school-lab: приём учебных работ, анализ и сравнение сходства."""
 
 from .analysis import AnalysisService
 from .contracts import AnalysisContext, AnalysisReport, Analyzer, Evidence, Finding

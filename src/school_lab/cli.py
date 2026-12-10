@@ -20,7 +20,7 @@ from .sources import JsonlSource
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="school-lab", description="Приём сдач и анализ сходства")
+    parser = argparse.ArgumentParser(prog="school-lab", description="Приём и анализ учебных работ")
     commands = parser.add_subparsers(dest="command", required=True)
 
     imp = commands.add_parser("import", help="импортировать submissions.jsonl и вывести JSON-отчёт")
@@ -30,10 +30,7 @@ def build_parser() -> argparse.ArgumentParser:
     ana.add_argument("path")
     ana.add_argument("--assignments", required=True)
     ana.add_argument("--analyzer", action="append", dest="analyzers", help="можно повторять; по умолчанию все")
-    ana.add_argument("--mode", choices=["ml", "llm"])
-    ana.add_argument("--feature-schema")
-    ana.add_argument("--prompt-version")
-    ana.add_argument("--config-version")
+    _analysis_options(ana)
 
     cor = commands.add_parser("corpus", help="выгрузить корпус и manifest")
     cor.add_argument("path")
@@ -60,7 +57,25 @@ def build_parser() -> argparse.ArgumentParser:
 
     verify = commands.add_parser("verify-experiment", help="проверить сохранённую модель без переобучения")
     verify.add_argument("directory", nargs="?", default="out/experiment")
+
+    serve = commands.add_parser("serve", help="запустить HTTP API приёма и фонового анализа")
+    serve.add_argument("--assignments", required=True)
+    serve.add_argument("--auth", required=True, help="локальный JSON с учебными токенами")
+    serve.add_argument("--db", default="out/school-lab.sqlite3")
+    serve.add_argument("--host", default="127.0.0.1")
+    serve.add_argument("--port", type=int, default=8000)
+    serve.add_argument("--concurrency-limit", type=int, default=3)
+    serve.add_argument("--queue-limit", type=int, default=32)
+    serve.add_argument("--timeout", type=float, default=10, help="тайм-аут исполнения в секундах")
+    _analysis_options(serve)
     return parser
+
+
+def _analysis_options(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("--mode", choices=["ml", "llm"])
+    parser.add_argument("--feature-schema")
+    parser.add_argument("--prompt-version")
+    parser.add_argument("--config-version")
 
 
 def _ingest(path: str) -> tuple[IntakeService, InMemorySubmissionRepository, ImportReport]:
@@ -80,10 +95,9 @@ def _cmd_import(args: argparse.Namespace) -> int:
     return 1 if report.errors else 0
 
 
-def _cmd_analyze(args: argparse.Namespace) -> int:
-    _, repository, report = _ingest(args.path)
-    registry = default_registry()
-    analyzer_ids = args.analyzers or registry.ids()
+def _analysis_configs(args: argparse.Namespace) -> dict[str, dict[str, object]]:
+    from .ai.analyzers import BASELINE_ID, MODEL_STUB_ID
+
     ai_config = {
         key: value
         for key, value in (
@@ -94,8 +108,14 @@ def _cmd_analyze(args: argparse.Namespace) -> int:
         )
         if value is not None
     }
-    configs = {aid: ai_config for aid in ("requirements-baseline", "model-stub") if ai_config}
-    service = AnalysisService(registry, load_assignments(args.assignments), analyzer_ids, configs)
+    return {aid: ai_config for aid in (BASELINE_ID, MODEL_STUB_ID) if ai_config}
+
+
+def _cmd_analyze(args: argparse.Namespace) -> int:
+    _, repository, report = _ingest(args.path)
+    registry = default_registry()
+    analyzer_ids = args.analyzers or registry.ids()
+    service = AnalysisService(registry, load_assignments(args.assignments), analyzer_ids, _analysis_configs(args))
     result = service.analyze_many(repository.all(), analyzer_ids)
     _dump(
         {
@@ -192,9 +212,29 @@ def _cmd_verify_experiment(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_serve(args: argparse.Namespace) -> int:
+    try:
+        import uvicorn
+        from .api import create_app
+    except ImportError as exc:
+        raise ConfigError('установите HTTP-зависимости: pip install -e ".[api]"') from exc
+    from .auth import load_principals
+    from .execution import ExecutionLimits
+
+    if not 0 <= args.port <= 65535:
+        raise ConfigError("--port должен быть числом от 0 до 65535")
+    app = create_app(
+        args.db, load_assignments(args.assignments), load_principals(args.auth),
+        limits=ExecutionLimits(args.concurrency_limit, args.queue_limit, args.timeout),
+        configs=_analysis_configs(args),
+    )
+    uvicorn.run(app, host=args.host, port=args.port, workers=1)
+    return 0
+
+
 _HANDLERS = {"import": _cmd_import, "analyze": _cmd_analyze, "corpus": _cmd_corpus,
              "similarity": _cmd_similarity, "experiment": _cmd_experiment,
-             "verify-experiment": _cmd_verify_experiment}
+             "verify-experiment": _cmd_verify_experiment, "serve": _cmd_serve}
 
 
 def main(argv: Sequence[str] | None = None) -> int:

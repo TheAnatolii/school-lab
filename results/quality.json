@@ -71,11 +71,11 @@
       ],
       "template_only": false,
       "tfidf": 0.2502010329917634,
-      "tfidf_config_hash": "980952dd32e31ee4bc42e428c37b26e24ae2ece628db9a6c9076b137fd22b839",
+      "tfidf_config_hash": "fff6af8732ee8a0b62114ad76094375ba47aed8bb23912f67ac272a8fc4b85ab",
       "tfidf_prediction": false,
       "tfidf_review_required": false,
       "token": 0.030303030303030304,
-      "token_config_hash": "25a100b81cbda51929edf87274a90a5347089856e0253de7faa49f3232780885",
+      "token_config_hash": "6b21f60098ec049b4243da191738b0e9131bd773f0f2d71ff47bc1c9a16722e3",
       "token_prediction": false,
       "token_review_required": false
     },
@@ -179,11 +179,11 @@
       ],
       "template_only": false,
       "tfidf": 0.8062707295355471,
-      "tfidf_config_hash": "980952dd32e31ee4bc42e428c37b26e24ae2ece628db9a6c9076b137fd22b839",
+      "tfidf_config_hash": "fff6af8732ee8a0b62114ad76094375ba47aed8bb23912f67ac272a8fc4b85ab",
       "tfidf_prediction": true,
       "tfidf_review_required": true,
       "token": 0.24,
-      "token_config_hash": "25a100b81cbda51929edf87274a90a5347089856e0253de7faa49f3232780885",
+      "token_config_hash": "6b21f60098ec049b4243da191738b0e9131bd773f0f2d71ff47bc1c9a16722e3",
       "token_prediction": true,
       "token_review_required": true
     },
@@ -274,11 +274,11 @@
       "template_evidence": [],
       "template_only": true,
       "tfidf": 1.0,
-      "tfidf_config_hash": "980952dd32e31ee4bc42e428c37b26e24ae2ece628db9a6c9076b137fd22b839",
+      "tfidf_config_hash": "fff6af8732ee8a0b62114ad76094375ba47aed8bb23912f67ac272a8fc4b85ab",
       "tfidf_prediction": true,
       "tfidf_review_required": true,
       "token": 1.0,
-      "token_config_hash": "25a100b81cbda51929edf87274a90a5347089856e0253de7faa49f3232780885",
+      "token_config_hash": "6b21f60098ec049b4243da191738b0e9131bd773f0f2d71ff47bc1c9a16722e3",
       "token_prediction": true,
       "token_review_required": true
     }
@@ -401,7 +401,7 @@
     "C": 1.0,
     "class_weight": "balanced",
     "classifier": "LogisticRegression",
-    "feature_version": "code-tokens-v1",
+    "feature_version": "code-tokens-v2",
     "max_iter": 1000,
     "ngram_size": 3,
     "pair_features": [
@@ -460,12 +460,12 @@
       "token": 0.23076923076923078
     }
   },
-  "semantic_hash": "3a04904b1ceb9e2f58cf3022176ee647f8f7d22cbbcbf32b14c59a445c82c218",
+  "semantic_hash": "0ed0f7d868542ded0d29d0f020fc170e3a2eee401fd47054413bc864735a7744",
   "source_hashes": {
     "__init__.py": "6371e8587d2fa53d8165db9e7e1d4ddcba8b87c30e65c14446c46d3cbe34e46e",
-    "experiment.py": "3328faedaa5d981e4853153772fb509f14747fec61d9aac33b7ada906acfed2c",
-    "features.py": "cca83cbdadd69fc7d26b2672b43610579b7f0b9e88984f85114c88fa2c596f21",
+    "experiment.py": "ba56ce293a6389a074f7f83aa193144384d8e2ff63d39e445ec60591f47c4c2c",
+    "features.py": "cfefb4b5eddbeeb7754ebcb2549aadc8cebd500ca1ead04f4540ed782ee634db",
     "methods.py": "400b31d1206d9cfc00e3d25aa48b312d1f31bf421255cd21a1971dcc53af4f58",
-    "service.py": "eea0c717dc2a2493604ab55afd2897a463c8fcf13f294e51f6cd390fa3e4f00a"
+    "service.py": "f2a5c613b1c15aba5dcb2b5e1639085d76293e071e0245f8e32531f90191501b"
   }
 }

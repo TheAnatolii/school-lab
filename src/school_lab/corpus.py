@@ -12,6 +12,7 @@ from __future__ import annotations
 import json
 from collections.abc import Iterable
 from dataclasses import asdict, dataclass
+from io import BytesIO
 from pathlib import Path
 from typing import Any
 
@@ -112,8 +113,8 @@ def _verify_corpus(base: Path) -> list[str]:
     if len(expected) != len(manifest["entries"]):
         problems.append("повтор submission_id в manifest")
     seen: set[str] = set()
-    for line in raw_bytes.decode("utf-8").splitlines():
-        record = json.loads(line)
+    for line in BytesIO(raw_bytes):
+        record = json.loads(line.decode("utf-8"))
         entry = expected.get(record["submission_id"])
         if entry is None:
             problems.append(f"{record['submission_id']}: записи нет в manifest")

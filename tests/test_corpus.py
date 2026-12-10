@@ -49,6 +49,11 @@ class CorpusTests(unittest.TestCase):
         write_corpus(SUBS, self.dir / "c")
         self.assertEqual(verify_corpus(self.dir / "c"), [])
 
+    def test_verify_keeps_unicode_separators_inside_json_strings(self) -> None:
+        original = submission(text="строка\u2028продолжение\u2029конец", code="s = 'a\u0085b'")
+        write_corpus([original, SUBS[0]], self.dir / "c")
+        self.assertEqual(verify_corpus(self.dir / "c"), [])
+
     def test_verify_detects_tampering(self) -> None:
         write_corpus(SUBS, self.dir / "c")
         raw = self.dir / "c" / RAW_FILE

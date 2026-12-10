@@ -86,10 +86,11 @@ class SimilarityService:
             score = self.tfidf.cosine(self._vectors[left_id], self._vectors[right_id])
             # Только реально общие токены с ненулевым весом обученного словаря.
             shared = set(left.tokens) & set(right.tokens) & self.tfidf.vectorizer.vocabulary_.keys()
-            evidence = tuple(Evidence(r.submission_id, "code", *r.token_lines[i])
-                             for r in (left, right) for i in
-                             [next(i for i, value in enumerate(r.tokens) if value in shared)]
-                             ) if shared else ()
+            evidence = ()
+            if shared:
+                token = min(shared)
+                evidence = tuple(Evidence(r.submission_id, "code", *r.token_lines[r.tokens.index(token)])
+                                 for r in (left, right))
         else:
             raise ConfigError(f"неизвестный метод {method!r}")
         config_hash = hash_config({"features": left.config_hash, "method": method,

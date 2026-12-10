@@ -17,22 +17,26 @@ from ..models import Assignment, Submission
 from ..parsing import parse_submission
 from ..sources import SubmissionSource
 
-FEATURE_VERSION = "code-tokens-v1"
+LEGACY_FEATURE_VERSION = "code-tokens-v1"
+FEATURE_VERSION = "code-tokens-v2"
 
 
 @dataclass(frozen=True)
 class FeatureConfig:
     ngram_size: int = 3
     exclude_template: bool = True
+    version: str = FEATURE_VERSION
 
     def __post_init__(self) -> None:
         if type(self.ngram_size) is not int or self.ngram_size != 3:
             raise ConfigError("поддерживаются токеновые 3-граммы")
         if type(self.exclude_template) is not bool:
             raise ConfigError("exclude_template должен быть bool")
+        if self.version not in (FEATURE_VERSION, LEGACY_FEATURE_VERSION):
+            raise ConfigError(f"неподдерживаемая версия признаков: {self.version!r}")
 
     def fingerprint(self, assignment: Assignment) -> str:
-        return hash_config({"feature_version": FEATURE_VERSION, "ngram_size": self.ngram_size,
+        return hash_config({"feature_version": self.version, "ngram_size": self.ngram_size,
                             "exclude_template": self.exclude_template,
                             "assignment_id": assignment.assignment_id,
                             "allowed_template": assignment.allowed_template})
@@ -53,11 +57,10 @@ class CodeFeatures:
     warnings: tuple[str, ...]
 
 
-def _template_lines(sub: Submission, assignment: Assignment) -> tuple[Evidence, ...]:
-    lines, template = sub.code.splitlines(), assignment.allowed_template
+def _template_lines(submission_id: str, lines: list[str], template: tuple[str, ...]) -> tuple[Evidence, ...]:
     if not template or not any(line.strip() for line in template):
         return ()
-    return tuple(Evidence(sub.submission_id, "code", i + 1, i + len(template))
+    return tuple(Evidence(submission_id, "code", i + 1, i + len(template))
                  for i in range(len(lines) - len(template) + 1)
                  if tuple(lines[i:i + len(template)]) == template)
 
@@ -66,20 +69,27 @@ def extract_features(sub: Submission, assignment: Assignment,
                      config: FeatureConfig = FeatureConfig()) -> CodeFeatures:
     if sub.assignment_id != assignment.assignment_id:
         raise ConfigError("признаки: контекст другого задания")
-    template_evidence = _template_lines(sub, assignment)
+    # Старые эксперименты воспроизводятся с той же токенизацией, что и при обучении.
+    code = sub.code
+    if config.version == LEGACY_FEATURE_VERSION:
+        lines = code.splitlines()
+    else:
+        code = code.replace("\r\n", "\n").replace("\r", "\n")
+        lines = code.removesuffix("\n").split("\n")
+    template_evidence = _template_lines(sub.submission_id, lines, assignment.allowed_template)
     excluded = {i for ev in template_evidence for i in range(ev.start_line, ev.end_line + 1)}
     values: list[str] = []
     positions: list[tuple[int, int]] = []
     warnings: list[str] = []
     # ast.parse только диагностирует SyntaxError, ничего не исполняет.
     try:
-        ast.parse(sub.code)
+        ast.parse(code)
     except (SyntaxError, ValueError, RecursionError) as exc:
         warnings.append(f"SyntaxError: {exc}; используется token baseline при успешной токенизации")
     ignored = {tokenize.COMMENT, tokenize.NL, token.NEWLINE, token.INDENT,
                token.DEDENT, token.ENDMARKER, tokenize.ENCODING}
     try:
-        for item in tokenize.generate_tokens(io.StringIO(sub.code).readline):
+        for item in tokenize.generate_tokens(io.StringIO(code).readline):
             if item.type == token.ERRORTOKEN and not item.string.isspace():
                 raise tokenize.TokenError(f"некорректный токен {item.string!r}", item.start)
             if item.type in ignored or item.type == token.ERRORTOKEN:

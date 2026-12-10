@@ -14,7 +14,7 @@ from ..errors import ConfigError
 from ..hashing import hash_config, sha256_hex
 from ..parsing import decode_json
 from ..sources import JsonlSource
-from .features import stream_features
+from .features import FEATURE_VERSION, FeatureConfig, stream_features
 from .methods import PAIR_FEATURE_NAMES, TfidfMethod, pair_features, validate_probability
 from .service import SimilarityService
 
@@ -61,18 +61,28 @@ def choose_threshold(labels: list[bool], scores: list[float | None]) -> float:
     return max(candidates, key=lambda threshold: (metrics(labels, predict(scores, threshold))['f1'], threshold))
 
 
-def validate_split(records, provenance, pairs, split) -> None:
+def validate_split(records, provenance, pairs, split: object) -> None:
     """Защита от случайного изменения семейства, метки и происхождения пары."""
+    families = split.get('families') if isinstance(split, dict) else None
+    if not isinstance(families, dict):
+        raise ConfigError('split.json: ожидается объект families с наборами tune и eval')
+    family_sets = {}
+    for name in ('tune', 'eval'):
+        values = families.get(name)
+        if not isinstance(values, list) or any(not isinstance(value, str) or not value.strip() for value in values):
+            raise ConfigError(f'split.json: families.{name} должен быть списком непустых строк')
+        family_sets[name] = set(values)
+    tune, evaluation = family_sets['tune'], family_sets['eval']
+
     by_id = {p['submission_id']: p for p in provenance}
     if len(by_id) != len(provenance) or set(by_id) != set(records):
         raise ConfigError('provenance должен однозначно покрывать все сдачи')
-    tune, evaluation = set(split['families']['tune']), set(split['families']['eval'])
     if tune & evaluation:
         raise ConfigError('утечка семейства между tune и eval')
     if tune | evaluation != {p['family_id'] for p in provenance}:
         raise ConfigError('разбиение не покрывает семейства корпуса')
     for p in provenance:
-        if p['split'] not in ('tune', 'eval') or p['family_id'] not in split['families'][p['split']]:
+        if p['split'] not in family_sets or p['family_id'] not in family_sets[p['split']]:
             raise ConfigError('семейство не соответствует split')
         if p['assignment_id'] != records[p['submission_id']].assignment_id:
             raise ConfigError('assignment_id provenance не соответствует сдаче')
@@ -177,7 +187,7 @@ def run_experiment(corpus: str | Path, out: str | Path, *, tracking_uri: str | N
                                   [r[f'{method}_prediction'] for r in evaluation])
         results[method]['review_required_metrics'] = metrics(
             [r['derivation_relation'] for r in evaluation], [r[f'{method}_review_required'] for r in evaluation])
-    params = {'seed': seed, 'feature_version': 'code-tokens-v1', 'ngram_size': 3,
+    params = {'seed': seed, 'feature_version': FEATURE_VERSION, 'ngram_size': 3,
               'classifier': 'LogisticRegression', 'C': 1.0, 'class_weight': 'balanced', 'max_iter': 1000,
               'pair_features': list(PAIR_FEATURE_NAMES), 'threshold_policy': 'max tune F1; highest on ties',
               'tfidf': {'analyzer': 'token unigram identity', 'norm': 'l2', 'use_idf': True,
@@ -264,12 +274,13 @@ def verify_experiment(directory: str | Path = "out/experiment") -> dict:
     semantic = {'params': summary['params'], 'input_hashes': inputs, 'metrics': summary['metrics'], 'rows': rows}
     if hash_config(semantic) != summary['semantic_hash']:
         raise ConfigError('результаты не соответствуют semantic_hash')
+    config = FeatureConfig(version=summary['params']['feature_version'])
     # Загружаем только собственный локальный артефакт этого эксперимента.
     model = joblib.load(directory / 'model.joblib')
     if model['semantic_hash'] != summary['semantic_hash'] or model['thresholds'] != summary['params']['thresholds']:
         raise ConfigError('модель относится к другому эксперименту')
     records = list(stream_features(JsonlSource(directory / 'corpus/submissions.jsonl'),
-                                   load_assignments(directory / 'corpus/assignments.json')))
+                                   load_assignments(directory / 'corpus/assignments.json'), config))
     service = SimilarityService(records, tfidf=model['tfidf'])
     replay_features = []
     for row in rows:

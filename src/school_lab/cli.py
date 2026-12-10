@@ -123,15 +123,30 @@ def _cmd_similarity(args: argparse.Namespace) -> int:
     from .similarity import SimilarityService, stream_features
     from .similarity.methods import TfidfMethod
 
+    fit_path = args.fit_path if args.method == "tfidf" else None
+    if args.method == "tfidf" and not fit_path:
+        raise ConfigError("TF-IDF требует --fit-path: отдельный набор настройки")
+    output = Path(args.out) if args.out else None
+    if output is not None and output.exists():
+        for path in (args.path, args.assignments, fit_path):
+            if path and Path(path).exists() and output.samefile(path):
+                raise ConfigError(f"--out совпадает с входным файлом: {path}")
+
     assignments = load_assignments(args.assignments)
     errors = []
     records = stream_features(JsonlSource(args.path), assignments,
                               on_error=lambda line, message: errors.append({"line": line, "message": message}))
     tfidf = None
-    if args.method == "tfidf":
-        if not args.fit_path:
-            raise ConfigError("TF-IDF требует --fit-path: отдельный набор настройки")
-        tfidf = TfidfMethod().fit(stream_features(JsonlSource(args.fit_path), assignments))
+    if fit_path:
+        comparison = list(records)
+        tuning = list(stream_features(JsonlSource(fit_path), assignments))
+        shared_ids = {record.submission_id for record in comparison}.intersection(
+            record.submission_id for record in tuning
+        )
+        if shared_ids:
+            raise ConfigError(f"--fit-path и набор сравнения пересекаются по submission_id: {min(shared_ids)!r}")
+        tfidf = TfidfMethod().fit(tuning)
+        records = iter(comparison)
     service = SimilarityService(records, tfidf=tfidf, threshold=args.threshold)
     if args.top_k < 1:
         raise ConfigError("top-k должен быть положительным")
@@ -144,10 +159,10 @@ def _cmd_similarity(args: argparse.Namespace) -> int:
     else:
         reports = service.pairs(args.method, args.assignment_id)
         versions = ()
-    if args.out:
-        Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+    if output is not None:
+        output.parent.mkdir(parents=True, exist_ok=True)
     count = 0
-    with (Path(args.out).open('w', encoding='utf-8') if args.out else nullcontext(sys.stdout)) as handle:
+    with (output.open('w', encoding='utf-8') if output is not None else nullcontext(sys.stdout)) as handle:
         for report in reports:
             handle.write(json.dumps(report.to_dict(), ensure_ascii=False, allow_nan=False) + '\n')
             count += 1

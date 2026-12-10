@@ -4,8 +4,10 @@ import importlib.util
 import io
 import json
 from pathlib import Path
+import shutil
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from school_lab.assignments import InMemoryAssignmentProvider
 from school_lab.cli import main
@@ -101,6 +103,21 @@ class StreamingFeatureTests(unittest.TestCase):
         a = features(code='first\nCOURSE = "school"\nlast\n')
         self.assertFalse(a.shingles)
 
+    def test_python_line_endings_preserve_tokens_and_original_coordinates(self):
+        source = 'label = """first\nsecond"""\nCOURSE = "school"\nb = 2\n'
+        original = features(code=source)
+        for separator in ('\r', '\r\n'):
+            with self.subTest(separator=separator):
+                variant = features('other', code=source.replace('\n', separator))
+                self.assertEqual(variant.tokens, original.tokens)
+                self.assertEqual(variant.token_lines, original.token_lines)
+                self.assertNotEqual(variant.submission_hash, original.submission_hash)
+                report = SimilarityService([original, variant]).compare('s1', 'other')
+                self.assertEqual(report.score, 1)
+                self.assertEqual(report.warnings, ())
+                self.assertEqual([ev.start_line for ev in report.template_evidence], [3, 3])
+                self.assertTrue(any(ev.submission_id == 'other' and ev.start_line == 4 for ev in report.evidence))
+
 
 class PairServiceTests(unittest.TestCase):
     def test_topk_excludes_self_other_assignment_same_student(self):
@@ -183,6 +200,17 @@ class TfidfTests(unittest.TestCase):
         with self.assertRaises(ConfigError):
             TfidfMethod().fit([features(code='# empty')])
 
+    def test_tfidf_evidence_points_to_the_same_token_on_both_sides(self):
+        left = features('left', code='alpha\nbeta\n')
+        right = features('right', code='beta\nalpha\n')
+        model = TfidfMethod().fit([features('tune', code='alpha\nbeta\n')])
+        service = SimilarityService([left, right], tfidf=model)
+        report = service.compare('left', 'right', 'tfidf')
+        self.assertEqual(report.score, 1)
+        self.assertEqual([(ev.submission_id, ev.start_line) for ev in report.evidence],
+                         [('left', 1), ('right', 2)])
+        self.assertEqual(service.compare('right', 'left', 'tfidf').evidence, report.evidence[::-1])
+
     def test_new_template_refuses_stale_tfidf_and_changes_report_version_hash(self):
         a = features()
         model = TfidfMethod().fit([a])
@@ -230,9 +258,70 @@ class SimilarityCliTests(unittest.TestCase):
             self.assertEqual(main(['similarity', 'examples/submissions.jsonl', '--assignments',
                                    'examples/assignments.json', '--method', 'tfidf']), 2)
 
+    def test_output_must_not_alias_inputs(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / 'submissions.jsonl'
+            fit = root / 'tune.jsonl'
+            assignments = root / 'assignments.json'
+            source.write_text(json.dumps(payload(assignment_id='assignment-01')) + '\n', encoding='utf-8')
+            fit.write_text(json.dumps(payload(assignment_id='assignment-01', submission_id='tune')) + '\n',
+                           encoding='utf-8')
+            shutil.copyfile('examples/assignments.json', assignments)
+            symbolic = root / 'same.jsonl'
+            symbolic.symlink_to(source)
+            hard = root / 'same-tune.jsonl'
+            hard.hardlink_to(fit)
+            originals = {path: path.read_bytes() for path in (source, fit, assignments)}
+            args = ['similarity', str(source), '--assignments', str(assignments),
+                    '--method', 'tfidf', '--fit-path', str(fit)]
+            for output in (source, assignments, symbolic, hard):
+                with self.subTest(output=output), contextlib.redirect_stderr(io.StringIO()) as err:
+                    self.assertEqual(main([*args, '--out', str(output)]), 2)
+                    self.assertIn('--out совпадает с входным файлом', err.getvalue())
+                    self.assertEqual({path: path.read_bytes() for path in originals}, originals)
+
+    def test_tfidf_checks_ids_across_separate_files_before_fitting(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / 'comparison.jsonl'
+            fit = Path(directory) / 'tune.jsonl'
+            comparison = [payload(assignment_id='assignment-01'),
+                          payload(assignment_id='assignment-01', submission_id='s-2', student_id='st-2')]
+            source.write_text(''.join(json.dumps(row) + '\n' for row in comparison), encoding='utf-8')
+            fit.write_text(json.dumps({**comparison[0], 'code': 'different_content = 42'}) + '\n',
+                           encoding='utf-8')
+            args = ['similarity', str(source), '--assignments', 'examples/assignments.json',
+                    '--method', 'tfidf', '--fit-path', str(fit)]
+            with patch.object(TfidfMethod, 'fit') as train, contextlib.redirect_stderr(io.StringIO()) as err:
+                self.assertEqual(main(args), 2)
+                self.assertIn('пересекаются по submission_id', err.getvalue())
+                train.assert_not_called()
+            if HAS_ML:
+                fit.write_text(json.dumps({**comparison[0], 'submission_id': 'tune', 'student_id': 'another'}) + '\n',
+                               encoding='utf-8')
+                with contextlib.redirect_stdout(io.StringIO()) as out, contextlib.redirect_stderr(io.StringIO()):
+                    self.assertEqual(main(args), 0)
+                self.assertEqual(json.loads(out.getvalue())['score'], 1)
+
 
 @unittest.skipUnless(HAS_ML and HAS_TRACKING, 'install .[ml]')
 class ExperimentTests(unittest.TestCase):
+    def test_invalid_split_shapes_use_cli_config_error(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            corpus = root / 'corpus'
+            shutil.copytree('examples/corpus', corpus)
+            args = ['experiment', '--corpus', str(corpus), '--out', str(root / 'out'),
+                    '--results', str(root / 'results')]
+            invalid_splits = ({}, {'families': None}, {'families': {'tune': ['f00']}},
+                              {'families': {'tune': 'f00', 'eval': []}},
+                              {'families': {'tune': [{}], 'eval': []}})
+            for split in invalid_splits:
+                with self.subTest(split=split), contextlib.redirect_stderr(io.StringIO()) as err:
+                    (corpus / 'split.json').write_text(json.dumps(split), encoding='utf-8')
+                    self.assertEqual(main(args), 2)
+                    self.assertIn('split.json', err.getvalue())
+
     def test_corpus_and_family_split_and_deliberate_leak_rejected(self):
         from school_lab.similarity.experiment import validate_split
         from school_lab.assignments import load_assignments

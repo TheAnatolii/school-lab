@@ -1,0 +1,43 @@
+{
+  "eval_pairs": 378,
+  "reference": "3a04904b1ceb9e2f58cf3022176ee647f8f7d22cbbcbf32b14c59a445c82c218",
+  "current": "0ed0f7d868542ded0d29d0f020fc170e3a2eee401fd47054413bc864735a7744",
+  "methods": {
+    "token": {
+      "previous_f1": 0.47524752475247534,
+      "current_f1": 0.47524752475247534,
+      "recall_change": 0.0,
+      "undefined_change": 0
+    },
+    "tfidf": {
+      "previous_f1": 0.32214765100671144,
+      "current_f1": 0.32214765100671144,
+      "recall_change": 0.0,
+      "undefined_change": 0
+    },
+    "classifier": {
+      "previous_f1": 0.5660377358490566,
+      "current_f1": 0.5660377358490566,
+      "recall_change": 0.0,
+      "undefined_change": 0
+    }
+  },
+  "classifier_threshold_stress": {
+    "threshold": 0.9,
+    "confusion_matrix": {
+      "tp": 18,
+      "fp": 1,
+      "tn": 340,
+      "fn": 18
+    },
+    "precision": 0.9473684210526315,
+    "recall": 0.5,
+    "f1": 0.6545454545454545,
+    "undefined_fraction": 0.0026455026455026454,
+    "undefined_count": 1,
+    "evaluated": 377,
+    "total": 378,
+    "abstained_positive": 0,
+    "positive_detection_rate_all": 0.5
+  }
+}

@@ -1,7 +1,7 @@
 """school-lab: приём учебных работ, анализ и сравнение сходства."""
 
 from .analysis import AnalysisService
-from .contracts import AnalysisContext, AnalysisReport, Analyzer, Evidence, Finding
+from .contracts import AnalysisContext, AnalysisReport, Analyzer, Evidence, Finding, TeacherDecision
 from .errors import FormatError, SchemaError
 from .importer import import_records, import_source
 from .intake import IntakeService, IntakeStatus
@@ -11,7 +11,7 @@ from .registry import AnalyzerRegistry, default_registry
 from .repository import InMemorySubmissionRepository
 from .sources import InMemorySource, JsonlSource, StringIOSource
 
-__version__ = "0.1.0"
+__version__ = "1.0.0"
 
 __all__ = [
     "AIDeclaration",
@@ -33,6 +33,7 @@ __all__ = [
     "Requirement",
     "SchemaError",
     "Submission",
+    "TeacherDecision",
     "default_registry",
     "import_records",
     "import_source",

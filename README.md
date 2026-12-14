@@ -5,20 +5,51 @@
 HTTP API, анализ, поиск похожих сдач и оценка модели используют общие модели и контракты.
 Результаты экспериментов и ограничения описаны в [REPORT.md](REPORT.md).
 
-## Установка
+## Быстрый запуск release-1.0
+
+В чистой копии проекта с Python 3.12 выполните команды из корня каталога.
 
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
-python -m pip install -e ".[api,dev,ml]"
+python -m pip install -r requirements.lock
+python -m pip install --no-build-isolation --no-deps .
+python -m pip check
+python scripts/demo.py
+python -m pytest -q
 ```
 
-Все зависимости находятся в локальном `.venv`. Базовые импорт и анализ работают
-на стандартной библиотеке; extra `ml` добавляет scikit-learn и локальный MLflow,
-`api` — FastAPI и Uvicorn, `dev` — pytest. В Windows окружение активируется
-командой `.venv\Scripts\activate`.
-Для точного повторения среды: `python -m pip install -r requirements.lock`, затем
-`python -m pip install --no-build-isolation --no-deps -e .`.
+Демо создаёт временную SQLite и одноразовые профили, поднимает API на
+`127.0.0.1`, отправляет учебную работу с AI-декларацией, запускает baseline
+и stub. Затем клиент преподавателя читает исходник и основания, вводит два
+заранее заданных решения. После перезапуска студент видит два отчёта и
+историю обратной связи. В конце ожидаются `succeeded: 2` и `retries: 0`.
+После выхода временные данные удаляются. Для сохранения работ используйте
+[постоянный запуск](#http-api).
+
+Релиз работает локально в отдельных процессах. Uvicorn владеет файлом
+`out/school-lab.sqlite3`, каждый вызов анализатора идёт в дочернем процессе.
+В другом терминале с тем же окружением запустите эксперимент с локальным
+MLflow. Его SQLite и артефакты сохраняются отдельно в `out/experiment/`.
+Оба режима после установки работают без внешней сети.
+
+```bash
+school-lab experiment --seed 42 --results out/results
+school-lab verify-experiment
+python scripts/compare_quality.py
+```
+
+Ожидаются 756 воспроизведённых пар, `FINISHED` и `refit: false`.
+Для установки без доступа к индексу заранее выполните на той же платформе
+`python -m pip download -r requirements.lock -d wheels`. В чистом окружении
+добавьте к команде установки зависимостей `--no-index --find-links wheels`.
+Для разработки доступна установка `python -m pip install -e ".[api,dev,ml]"`.
+В Windows окружение активируется командой `.venv\Scripts\activate`.
+
+Для независимой проверки передайте чистую копию студенту или преподавателю.
+Попросите записать дату, ОС, версию Python, команды, результаты демо,
+тестов и проверки MLflow, а при сбое — первый текст ошибки без секретов.
+[Протокол локальной проверки](REPORT.md#проверка-релиза) содержит ожидаемые результаты.
 
 ## Команды
 
@@ -83,7 +114,8 @@ with Path("out/auth.json").open("x", encoding="utf-8") as file:
     json.dump({secrets.token_urlsafe(24): profile for profile in profiles}, file)
 PY
 school-lab serve --assignments examples/assignments.json --auth out/auth.json \
-  --db out/school-lab.sqlite3 --concurrency-limit 3 --queue-limit 32 --timeout 10
+  --db out/school-lab.sqlite3 --concurrency-limit 3 --queue-limit 32 --timeout 10 \
+  --max-attempts 3 --backoff 0.2
 ```
 
 Во втором терминале примите синтетическую сдачу, запустите анализ и опросите его.
@@ -110,8 +142,11 @@ curl -fsS "$ROOT/submissions/sub-001/reports" -H "Authorization: Bearer $TOKEN"
 |---|---|
 | `POST /submissions` | `201` принятая сдача, `200` точный повтор, `409` занятый ID с другим содержимым |
 | `POST /submissions/{id}/analysis` | `202` задание, `409` конфликт ключа, `429` заполненная очередь |
-| `GET /jobs/{id}` | Состояние, номер попытки, время и версия конфигурации |
+| `GET /jobs/{id}` | Состояние, версия конфигурации и история вызовов в `attempts` |
 | `GET /submissions/{id}/reports` | Сохранённые отчёты с ID соответствующих заданий |
+| `GET /submissions/{id}/source` | Исходник и AI-декларация |
+| `POST /reports/{id}/decisions` | Новое решение преподавателя, `201` |
+| `GET /reports/{id}/decisions` | Решения в порядке добавления, без ID преподавателя для студента |
 | `POST /jobs/{id}/cancel` | Итоговое состояние после отмены или состояние уже завершённой попытки |
 
 Студент отправляет только свою сдачу. Студент имеет доступ к своим сдачам,
@@ -131,12 +166,59 @@ API отвечает `404`. Ключ запуска действует в пре
 `queued` и `running` как `failed` с кодом `interrupted`. История остаётся в БД.
 Учебные токены хранятся в локальном файле, интерфейс по умолчанию слушает loopback.
 
-Подключаемый адаптер реализует существующий `ModelAdapter.generate`.
-Его можно передать в `create_model_stub_analyzer(config, model=...)` через
-фабрику реестра, а версию и ссылку `runs:/<run_id>[/artifact]` — в
-`create_app(..., provenance=...)`. Адаптер должен сериализоваться для
-`spawn`; сетевое соединение можно открывать внутри `generate`.
-Встроенный stub работает локально и сохраняет `null` в поле ссылки MLflow.
+### Ручной разбор
+
+После завершения задания выполните в терминале с переменными `ROOT`, `JOB` и `TOKEN` следующие команды.
+
+```bash
+TEACHER=$(python3 -c 'import json; d=json.load(open("out/auth.json")); print(next(t for t,p in d.items() if p["id"]=="teacher-001"))')
+curl -fsS "$ROOT/submissions/sub-001/source" -H "Authorization: Bearer $TEACHER"
+curl -fsS "$ROOT/submissions/sub-001/reports" -H "Authorization: Bearer $TEACHER" > out/reports.json
+python3 -m json.tool out/reports.json
+REPORT=$(python3 -c 'import json,sys; print(next(r["report_id"] for r in json.load(open("out/reports.json")) if r["job_id"]==sys.argv[1]))' "$JOB")
+curl -fsS -X POST "$ROOT/reports/$REPORT/decisions" -H "Authorization: Bearer $TEACHER" \
+  -H 'Content-Type: application/json' -d '{"outcome":"needs_clarification","rationale":"Поясните условие отбора элементов."}'
+curl -fsS "$ROOT/reports/$REPORT/decisions" -H "Authorization: Bearer $TOKEN"
+school-lab diagnostics --db out/school-lab.sqlite3
+```
+
+Варианты решения — `no_issue`, `needs_clarification` и `policy_violation`.
+Для последнего обязательно содержательное обоснование. Каждый POST добавляет
+запись. Идентификатор преподавателя берётся из профиля. Обоснование полностью
+видно студенту, поэтому в нём нельзя оставлять внутренние заметки.
+У преподавателя доступ ко всем решениям по разрешённым заданиям.
+
+### Отказы и диагностика
+
+`--max-attempts` включает первый вызов. При временной недоступности модели
+исполнитель повторяет его с растущей задержкой и случайным разбросом.
+Тайм-аут, некорректный ответ и превышение лимита входа завершают вызовы.
+При таких ошибках смотрите `error_code` задания и отчёт с `processing_error`,
+`score=null`, `review_required=true`. При отмене, прерывании до записи и отказе
+хранилища отчёта нет. Журнал в stderr содержит JSON-события с `job_id`.
+Команда `diagnostics` читает SQLite без изменения данных.
+
+### Внешняя модель
+
+По умолчанию внешние запросы отключены. Для подключения совместимого
+Chat Completions API задайте перед запуском `serve` переменные окружения
+`SCHOOL_MODEL_URL` (полный HTTPS URL без параметров), `SCHOOL_MODEL_NAME`
+(фиксированная версия модели) и, если нужна авторизация, `SCHOOL_MODEL_TOKEN`.
+Только запрос анализа с `analyzer_id=model-http` отправит рубрику, текст и код
+провайдеру. Используйте синтетические данные. Токен передаётся в заголовке.
+
+Промпт `citations-v1` запрашивает JSON в `choices[0].message.content`.
+Пример допустимого ответа для первой работы приведён ниже.
+
+```json
+{"evidence":[{"requirement_id":"R1","field":"code","line":3,"quote":"def solve(values: Iterable[int]) -> int:"}]}
+```
+
+Для каждого критерия допустима одна точная непустая строка из `text` или
+`code`. Нумерация начинается с единицы. В отчёте `evidence_index` указывает
+на элемент массива оснований с нуля. Без основания критерий получает
+`insufficient_evidence`. Модель не задаёт балл или решение. Ограничения
+для входа модели и тела ответа составляют 32 и 64 КиБ соответственно.
 
 ## Структура
 
@@ -158,7 +240,7 @@ API отвечает `404`. Ключ запуска действует в пре
 `experiment --corpus ... --out ... --results ...` позволяет изменить пути.
 По умолчанию полные артефакты лежат в `out/experiment`, итоговые метрики с тремя
 разобранными ошибками — в `results/quality.json`. `verify-experiment` проверяет
-хеши корпуса, сохранённый MLflow run и воспроизводит все 756 пар без повторного fit.
+хеши корпуса и новой модели, сохранённый MLflow run и воспроизводит все 756 пар без повторного fit.
 
 `measure.py` делает по три последовательных процесса на 100/1000/5000 записей:
 чтение, валидация, полный индекс и один top-5-запрос каждым методом. Медианы,
@@ -223,6 +305,6 @@ school-lab verify-experiment
 ```
 
 Проверки включают приём, анализ, сходство, исполнение, SQLite и доступ к HTTP API.
-Без ML-пакетов 10 проверок пропускаются. `requirements.lock` фиксирует среду; MLflow работает с локальными
+Проверки дополнительных модулей требуют соответствующих зависимостей. `requirements.lock` фиксирует среду; MLflow работает с локальными
 SQLite и артефактами без внешнего сервера. При переносе проекта на другую машину
 эксперимент нужно повторить: его локальные URI содержат абсолютные пути.

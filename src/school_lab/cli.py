@@ -4,6 +4,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import logging
+import os
+import sqlite3
 import sys
 from collections.abc import Sequence
 from typing import Any
@@ -58,6 +61,9 @@ def build_parser() -> argparse.ArgumentParser:
     verify = commands.add_parser("verify-experiment", help="проверить сохранённую модель без переобучения")
     verify.add_argument("directory", nargs="?", default="out/experiment")
 
+    summary = commands.add_parser("diagnostics", help="сводка статусов, времени и повторов")
+    summary.add_argument("--db", default="out/school-lab.sqlite3")
+
     serve = commands.add_parser("serve", help="запустить HTTP API приёма и фонового анализа")
     serve.add_argument("--assignments", required=True)
     serve.add_argument("--auth", required=True, help="локальный JSON с учебными токенами")
@@ -67,6 +73,8 @@ def build_parser() -> argparse.ArgumentParser:
     serve.add_argument("--concurrency-limit", type=int, default=3)
     serve.add_argument("--queue-limit", type=int, default=32)
     serve.add_argument("--timeout", type=float, default=10, help="тайм-аут исполнения в секундах")
+    serve.add_argument("--max-attempts", type=int, default=3)
+    serve.add_argument("--backoff", type=float, default=0.2, help="начальная задержка повтора в секундах")
     _analysis_options(serve)
     return parser
 
@@ -212,29 +220,53 @@ def _cmd_verify_experiment(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_diagnostics(args: argparse.Namespace) -> int:
+    from .state import diagnostics
+    try:
+        _dump(diagnostics(args.db))
+    except sqlite3.Error as exc:
+        raise ConfigError("не удалось прочитать журнал анализа") from exc
+    return 0
+
+
 def _cmd_serve(args: argparse.Namespace) -> int:
     try:
         import uvicorn
         from .api import create_app
     except ImportError as exc:
         raise ConfigError('установите HTTP-зависимости: pip install -e ".[api]"') from exc
+    from .ai.analyzers import MODEL_STUB_ID, create_provider_analyzer
+    from .ai.provider import ChatProvider, PROMPT_VERSION, PROVIDER_ID
     from .auth import load_principals
+    from .contracts import AnalysisProvenance
     from .execution import ExecutionLimits
+    from .hashing import sha256_hex
 
     if not 0 <= args.port <= 65535:
         raise ConfigError("--port должен быть числом от 0 до 65535")
+    registry = default_registry()
+    configs = _analysis_configs(args)
+    metadata = {MODEL_STUB_ID: AnalysisProvenance(model_version="local-stub-v1")}
+    if endpoint := os.getenv("SCHOOL_MODEL_URL"):
+        model = ChatProvider(endpoint, os.getenv("SCHOOL_MODEL_NAME", ""))
+        registry.register(PROVIDER_ID, lambda config: create_provider_analyzer(config, model))
+        configs[PROVIDER_ID] = {"mode": "llm", "prompt_template_version": PROMPT_VERSION,
+                                "config_version": sha256_hex(endpoint)}
+        metadata[PROVIDER_ID] = AnalysisProvenance(model_version=model.model)
+    logging.basicConfig(format="%(message)s")
+    logging.getLogger("school_lab.state").setLevel(logging.INFO)
     app = create_app(
         args.db, load_assignments(args.assignments), load_principals(args.auth),
-        limits=ExecutionLimits(args.concurrency_limit, args.queue_limit, args.timeout),
-        configs=_analysis_configs(args),
+        limits=ExecutionLimits(args.concurrency_limit, args.queue_limit, args.timeout, args.max_attempts, args.backoff),
+        configs=configs, registry=registry, provenance=metadata,
     )
-    uvicorn.run(app, host=args.host, port=args.port, workers=1)
+    uvicorn.run(app, host=args.host, port=args.port, workers=1, access_log=False)
     return 0
 
 
 _HANDLERS = {"import": _cmd_import, "analyze": _cmd_analyze, "corpus": _cmd_corpus,
              "similarity": _cmd_similarity, "experiment": _cmd_experiment,
-             "verify-experiment": _cmd_verify_experiment, "serve": _cmd_serve}
+             "verify-experiment": _cmd_verify_experiment, "serve": _cmd_serve, "diagnostics": _cmd_diagnostics}
 
 
 def main(argv: Sequence[str] | None = None) -> int:

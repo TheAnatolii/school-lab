@@ -397,6 +397,7 @@
       "undefined_fraction": 0.0026455026455026454
     }
   },
+  "model_sha256": "e203205237698543f96dfb8f753a7361be4e31f927fa83797f865d7e46c5bd78",
   "params": {
     "C": 1.0,
     "class_weight": "balanced",
@@ -463,7 +464,7 @@
   "semantic_hash": "0ed0f7d868542ded0d29d0f020fc170e3a2eee401fd47054413bc864735a7744",
   "source_hashes": {
     "__init__.py": "6371e8587d2fa53d8165db9e7e1d4ddcba8b87c30e65c14446c46d3cbe34e46e",
-    "experiment.py": "ba56ce293a6389a074f7f83aa193144384d8e2ff63d39e445ec60591f47c4c2c",
+    "experiment.py": "ea128ed2c80462175148cc76096741c5924d4e43140210b0b928268e509b8cce",
     "features.py": "cfefb4b5eddbeeb7754ebcb2549aadc8cebd500ca1ead04f4540ed782ee634db",
     "methods.py": "400b31d1206d9cfc00e3d25aa48b312d1f31bf421255cd21a1971dcc53af4f58",
     "service.py": "f2a5c613b1c15aba5dcb2b5e1639085d76293e071e0245f8e32531f90191501b"

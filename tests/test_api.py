@@ -66,6 +66,44 @@ class HttpTests(unittest.IsolatedAsyncioTestCase):
     def app(self, **options):
         return create_app(self.database, provider(), self.auth, **options)
 
+    async def test_teacher_history_and_student_feedback_survive_restart(self):
+        app = self.app()
+        item = payload(ai_declaration={"used": True, "tool": "demo", "purpose": "объяснение",
+                                       "verified_by_student": True})
+        async with app.router.lifespan_context(app):
+            self.assertEqual((await http(app, "POST", "/submissions", body=item))[0], 201)
+            _, job = await http(app, "POST", "/submissions/s-1/analysis",
+                                body={"analyzer_id": "requirements-baseline"}, key="demo")
+            await until(lambda: app.state.store.get_job(job["job_id"]).status == "succeeded")
+            _, [report] = await http(app, "GET", "/submissions/s-1/reports", token="teacher")
+            self.assertTrue(report["findings"][0]["evidence"])
+            source = "/submissions/s-1/source"
+            self.assertEqual(await http(app, "GET", source, token="teacher"), (200, item))
+            route = f"/reports/{report['report_id']}/decisions"
+            self.assertEqual(await http(app, "GET", route, token="teacher"), (200, []))
+            body = {"outcome": "needs_clarification", "rationale": "Объясните выбор алгоритма"}
+            for token in ("peer", "other-teacher"):
+                for url in (source, route):
+                    self.assertEqual((await http(app, "GET", url, token=token))[0], 404)
+                self.assertEqual((await http(app, "POST", route, token=token, body=body))[0], 404)
+            self.assertEqual((await http(app, "POST", route, body=body))[0], 403)
+            for invalid in ({"outcome": "policy_violation"}, {"outcome": "policy_violation", "rationale": "  "},
+                            {"outcome": "automatic"}, {**body, "teacher_id": "spoof"}):
+                self.assertEqual((await http(app, "POST", route, token="teacher", body=invalid))[0], 422)
+            history = []
+            for decision in (body, {"outcome": "no_issue", "rationale": "Ответ принят"}):
+                status, saved = await http(app, "POST", route, token="teacher", body=decision)
+                self.assertEqual((status, saved["teacher_id"]), (201, "teacher-1"))
+                history.append(saved)
+            self.assertNotEqual(history[0]["decision_id"], history[1]["decision_id"])
+        reopened = self.app()
+        async with reopened.router.lifespan_context(reopened):
+            self.assertEqual(await http(reopened, "GET", route, token="teacher"), (200, history))
+            self.assertEqual(await http(reopened, "GET", "/submissions/s-1/reports"), (200, [report]))
+            _, feedback = await http(reopened, "GET", route)
+            self.assertEqual([d["outcome"] for d in feedback], ["needs_clarification", "no_issue"])
+            self.assertTrue(all(set(d) == {"outcome", "rationale", "created_at"} for d in feedback))
+
     async def test_access_submission_idempotency_report_and_restart(self):
         sid = "student/work"
         url = "/submissions/student%2Fwork"
@@ -162,6 +200,11 @@ class HttpTests(unittest.IsolatedAsyncioTestCase):
             status, failed = await http(app, "GET", f"/jobs/{job['job_id']}")
             self.assertEqual((status, failed["error_code"]), (200, "model_unavailable"))
             self.assertNotIn("private-provider-sentinel", json.dumps(failed))
+            self.assertEqual(len(failed["attempts"]), 3)
+            _, [report] = await http(app, "GET", "/submissions/s-1/reports")
+            self.assertTrue(report["review_required"])
+            self.assertEqual(report["findings"][0]["kind"], "processing_error")
+            self.assertEqual(await http(app, "GET", f"/reports/{report['report_id']}/decisions"), (200, []))
 
 
 class AuthTests(unittest.TestCase):

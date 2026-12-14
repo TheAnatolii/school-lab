@@ -5,6 +5,7 @@ from __future__ import annotations
 import sqlite3
 from collections.abc import Mapping
 from contextlib import asynccontextmanager
+from dataclasses import asdict
 from pathlib import Path
 from typing import Annotated
 
@@ -17,7 +18,8 @@ from .ai.analyzers import MODEL_STUB_ID
 from .analysis import AnalysisService
 from .assignments import AssignmentProvider
 from .auth import Principal
-from .contracts import AnalysisProvenance
+from . import __version__
+from .contracts import AnalysisProvenance, Outcome
 from .errors import (
     AssignmentNotFoundError, IdempotencyConflictError, QueueFullError, StateError, SubmissionError,
     UnknownAnalyzerError,
@@ -34,6 +36,12 @@ from .state import SQLiteState, worker_lease
 class AnalysisRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     analyzer_id: Annotated[str, StringConstraints(min_length=1, strict=True)]
+
+
+class DecisionRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    outcome: Outcome
+    rationale: Annotated[str, StringConstraints(strict=True, max_length=4000)] = ""
 
 
 def create_app(
@@ -71,7 +79,7 @@ def create_app(
             finally:
                 store.close()
 
-    app = FastAPI(title="school-lab", lifespan=lifespan)
+    app = FastAPI(title="school-lab", version=__version__, lifespan=lifespan)
 
     async def authenticate(credentials: HTTPAuthorizationCredentials | None = Depends(bearer)) -> Principal:
         principal = auth.get(credentials.credentials) if credentials is not None else None
@@ -145,13 +153,47 @@ def create_app(
 
     @app.get("/jobs/{job_id}")
     async def status(job_id: str, request: Request, principal: Principal = Depends(authenticate)) -> dict:
-        return visible_job(request.app.state.store, job_id, principal).to_dict()
+        store = request.app.state.store
+        job = visible_job(store, job_id, principal)
+        return {**job.to_dict(), "attempts": store.attempts(job_id)}
+
+    @app.get("/submissions/{submission_id:path}/source")
+    async def source(submission_id: str, request: Request, principal: Principal = Depends(authenticate)) -> dict:
+        return asdict(visible_submission(request.app.state.store, submission_id, principal))
 
     @app.get("/submissions/{submission_id:path}/reports")
     async def reports(submission_id: str, request: Request, principal: Principal = Depends(authenticate)) -> list[dict]:
         store = request.app.state.store
         visible_submission(store, submission_id, principal)
         return [{"job_id": job_id, **report.to_dict()} for job_id, report in store.reports(submission_id)]
+
+    async def report_reader(report_id: str, request: Request,
+                            principal: Principal = Depends(authenticate)) -> Principal:
+        submission = request.app.state.store.report_submission(report_id)
+        if submission is None or not principal.can_read(submission):
+            raise HTTPException(404, detail="отчёт не найден")
+        return principal
+
+    @app.post("/reports/{report_id}/decisions", status_code=201)
+    async def decide(report_id: str, payload: DecisionRequest, request: Request,
+                     principal: Principal = Depends(report_reader)) -> dict:
+        if principal.role != "teacher":
+            raise HTTPException(403, detail="решение принимает преподаватель")
+        try:
+            return asdict(request.app.state.store.decide(
+                report_id, principal.id, payload.outcome, payload.rationale,
+            ))
+        except ValueError as exc:
+            raise HTTPException(422, detail=str(exc)) from exc
+
+    @app.get("/reports/{report_id}/decisions")
+    async def decisions(report_id: str, request: Request,
+                        principal: Principal = Depends(report_reader)) -> list[dict]:
+        history = request.app.state.store.decisions(report_id)
+        if principal.role == "teacher":
+            return [asdict(item) for item in history]
+        return [{"outcome": item.outcome, "rationale": item.rationale, "created_at": item.created_at}
+                for item in history]
 
     @app.post("/jobs/{job_id}/cancel")
     async def cancel(job_id: str, request: Request, principal: Principal = Depends(authenticate)) -> dict:

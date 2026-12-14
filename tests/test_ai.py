@@ -6,6 +6,7 @@ from school_lab.ai.analyzers import DefaultInputPreparer, RequirementsAnalyzer, 
 from school_lab.ai.config import AIConfig, AnalysisMode
 from school_lab.ai.model import IncompleteModelStub, LocalModelStub, parse_feedback
 from school_lab.errors import ConfigError, IncompatibleSchemaError, InvalidReportError
+from school_lab.models import Requirement
 from tests.helpers import context, submission
 
 
@@ -26,6 +27,18 @@ class ConfigTests(unittest.TestCase):
 
 
 class PipelineTests(unittest.TestCase):
+    def test_new_rubric_criterion_changes_hash_and_needs_evidence(self):
+        original = context()
+        rubric = original.assignment.requirements + (Requirement("R4", "Есть пример вызова", ("print(solve(",)),)
+        changed = context(dataclasses.replace(original.assignment, requirements=rubric))
+        analyzer = create_baseline_analyzer()
+        before = analyzer.analyze(submission(), original)
+        after = analyzer.analyze(submission(), changed)
+        self.assertNotEqual(before.config_hash, after.config_hash)
+        self.assertEqual(after.findings[0].criteria[-1].status, "insufficient_evidence")
+        updated = analyzer.analyze(submission(code="print(solve([]))"), changed)
+        self.assertEqual(updated.findings[0].criteria[-1].status, "keyword_found")
+
     def test_baseline_finds_keywords_but_makes_no_correctness_claim(self):
         report = create_baseline_analyzer().analyze(submission(code='def solve(data):\n    return 1'), context())
         finding = report.findings[0]

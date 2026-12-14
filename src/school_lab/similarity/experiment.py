@@ -222,10 +222,11 @@ def run_experiment(corpus: str | Path, out: str | Path, *, tracking_uri: str | N
         case = next((r for r in evaluation if matches(r)), None)
         if case is not None:
             summary['error_analysis'].append({**case, 'category': category, 'analysis': explanation})
-    save_json(out / 'summary.json', summary)
     save_json(out / 'predictions.json', rows)
     joblib.dump({'tfidf': tfidf, 'classifier': classifier, 'thresholds': thresholds,
                  'semantic_hash': semantic_hash}, out / 'model.joblib')
+    summary['model_sha256'] = sha256_hex((out / 'model.joblib').read_bytes())
+    save_json(out / 'summary.json', summary)
     # Копия исходников корпуса и provenance нужна для воспроизведения отдельно от checkout.
     for path in corpus.iterdir():
         if path.suffix in ('.json', '.jsonl'):
@@ -275,6 +276,10 @@ def verify_experiment(directory: str | Path = "out/experiment") -> dict:
     if hash_config(semantic) != summary['semantic_hash']:
         raise ConfigError('результаты не соответствуют semantic_hash')
     config = FeatureConfig(version=summary['params']['feature_version'])
+    if summary['params']['pair_features'] != list(PAIR_FEATURE_NAMES):
+        raise ConfigError('несовместимая схема признаков пары')
+    if 'model_sha256' in summary and summary['model_sha256'] != sha256_hex((directory / 'model.joblib').read_bytes()):
+        raise ConfigError('устаревший или повреждённый артефакт модели')
     # Загружаем только собственный локальный артефакт этого эксперимента.
     model = joblib.load(directory / 'model.joblib')
     if model['semantic_hash'] != summary['semantic_hash'] or model['thresholds'] != summary['params']['thresholds']:
@@ -292,7 +297,8 @@ def verify_experiment(directory: str | Path = "out/experiment") -> dict:
                                        not math.isclose(expected, actual, abs_tol=1e-12)):
                 raise ConfigError(f'не совпал replay пары {a}/{b}')
         features = pair_features(service.records[a], service.records[b], token, cosine)
-        if not all(math.isclose(x, y, abs_tol=1e-12) for x, y in zip(features, row['features'])):
+        if len(features) != len(row['features']) or not all(
+                math.isclose(x, y, abs_tol=1e-12) for x, y in zip(features, row['features'])):
             raise ConfigError('не совпали признаки пары')
         replay_features.append(features)
     probabilities = model['classifier'].probabilities(replay_features)

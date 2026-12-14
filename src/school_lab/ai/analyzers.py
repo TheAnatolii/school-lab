@@ -5,13 +5,15 @@ from __future__ import annotations
 from collections.abc import Mapping
 from dataclasses import asdict, replace
 
-from ..contracts import AnalysisContext, AnalysisReport, Analyzer, Evidence, Finding, make_report
-from ..errors import ConfigError, IncompatibleSchemaError
+from ..contracts import AnalysisContext, AnalysisReport, Analyzer, Criterion, Evidence, Finding, make_report
+from ..errors import ConfigError, IncompatibleSchemaError, InputTooLongError
+from ..hashing import canonical_json
 from ..models import Submission
 from ..textutil import count_nonempty, split_lines
 from .config import AIConfig, SUPPORTED_FEATURE_SCHEMAS
 from .interfaces import AnalysisOutcome, Evaluator, FeedbackBuilder, InputPreparer, ModelAdapter, PreparedInput
 from .model import LocalModelStub, parse_feedback
+from .provider import MAX_INPUT_BYTES, PROVIDER_ID, ChatProvider, evaluate_citations
 
 
 class DefaultInputPreparer:
@@ -66,17 +68,32 @@ class RuleBasedEvaluator:
         return None
 
 
+def _payload(prepared: PreparedInput) -> dict:
+    data = asdict(prepared)
+    if len(canonical_json(data).encode()) > MAX_INPUT_BYTES:
+        raise InputTooLongError("слишком длинный вход модели")
+    return data
+
+
+class CitationEvaluator:
+    def __init__(self, model: ModelAdapter) -> None:
+        self._model = model
+
+    def evaluate(self, prepared: PreparedInput) -> AnalysisOutcome:
+        return evaluate_citations(self._model.generate(_payload(prepared)), prepared)
+
+
 class StubModelEvaluator:
     def __init__(self, model: ModelAdapter | None = None, reported_schema_version: str | None = None) -> None:
         self._model = model if model is not None else LocalModelStub()
         self._reported = reported_schema_version
 
     def evaluate(self, prepared: PreparedInput) -> AnalysisOutcome:
-        # Текст внутри payload не определяет доступные действия. Кода исполнения и сети нет.
-        feedback = parse_feedback(self._model.generate(asdict(prepared)))
+        feedback = parse_feedback(self._model.generate(_payload(prepared)))
         outcome = RuleBasedEvaluator().evaluate(prepared)
         return replace(outcome, schema_version=self._reported or outcome.schema_version,
-                       model_explanation=feedback.explanation, review_required=feedback.review_required)
+                       model_explanation=feedback.explanation,
+                       review_required=feedback.review_required or bool(outcome.unmet or outcome.manual))
 
 
 class TemplateFeedbackBuilder:
@@ -90,7 +107,7 @@ class TemplateFeedbackBuilder:
 
 
 class RequirementsAnalyzer:
-    analyzer_version = "1.0.0"
+    analyzer_version = "1.1.0"
 
     def __init__(self, analyzer_id: str, config: AIConfig, preparer: InputPreparer,
                  evaluator: Evaluator, feedback: FeedbackBuilder) -> None:
@@ -105,17 +122,37 @@ class RequirementsAnalyzer:
                 or (context.mode == "ml" and context.feature_schema_version != self.config.feature_schema_version)
                 or (context.mode == "llm" and context.prompt_template_version != self.config.prompt_template_version)):
             raise ConfigError("конфигурация анализатора не совпадает с контекстом")
+        if (self.analyzer_id in (MODEL_STUB_ID, PROVIDER_ID)
+                and len(submission.text) + len(submission.code) > MAX_INPUT_BYTES):
+            raise InputTooLongError("слишком длинный вход модели")
         prepared = self._preparer.prepare(submission, context)
         outcome = self._evaluator.evaluate(prepared)
         if outcome.schema_version != prepared.schema_version:
             raise IncompatibleSchemaError(f"результат получен по схеме {outcome.schema_version!r}, ожидалась {prepared.schema_version!r}")
-        finding = Finding("rubric_feedback", outcome.score, outcome.evidence, self._feedback.build(prepared, outcome))
+        indices = {rid: i for i, rid in enumerate(outcome.satisfied)}
+        status = "citation_found" if self.analyzer_id == PROVIDER_ID else "keyword_found"
+        criteria = tuple(Criterion(req.id, status if req.id in indices else "insufficient_evidence",
+                                   indices.get(req.id)) for req in prepared.requirements)
+        finding = Finding("rubric_feedback", outcome.score, outcome.evidence,
+                          self._feedback.build(prepared, outcome), criteria)
         return make_report(submission, context, self.analyzer_id, self.analyzer_version, (finding,),
                            review_required=outcome.review_required)
 
 
 BASELINE_ID = "requirements-baseline"
 MODEL_STUB_ID = "model-stub"
+
+
+class CitationFeedback:
+    def build(self, prepared: PreparedInput, outcome: AnalysisOutcome) -> str:
+        return (f"Критериев с цитатами: {len(outcome.evidence)} из {len(prepared.requirements)}. "
+                "Ссылки сверены с исходником. Смысловую связь проверяет преподаватель.")
+
+
+def create_provider_analyzer(config: Mapping[str, object], model: ChatProvider) -> Analyzer:
+    cfg = AIConfig.from_mapping(config)
+    return RequirementsAnalyzer(PROVIDER_ID, cfg, DefaultInputPreparer(cfg.feature_schema_version),
+                                CitationEvaluator(model), CitationFeedback())
 
 
 def create_baseline_analyzer(config: Mapping[str, object] | None = None) -> Analyzer:

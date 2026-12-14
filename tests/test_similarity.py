@@ -377,6 +377,12 @@ class ExperimentTests(unittest.TestCase):
             with contextlib.redirect_stdout(io.StringIO()) as output:
                 self.assertEqual(main(['verify-experiment', str(first)]), 0)
             self.assertFalse(json.loads(output.getvalue())['refit'])
+            artifact = first / 'model.joblib'
+            original = artifact.read_bytes()
+            artifact.write_bytes(original + b'stale')
+            with self.assertRaisesRegex(ConfigError, 'артефакт'):
+                verify_experiment(first)
+            artifact.write_bytes(original)
             (first / 'corpus/submissions.jsonl').write_text('tampered\n')
             with self.assertRaisesRegex(ConfigError, 'корпус'):
                 verify_experiment(first)

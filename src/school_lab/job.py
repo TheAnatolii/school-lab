@@ -21,10 +21,17 @@ class JobErrorCode(StrEnum):
     TIMEOUT = "timeout"
     MODEL_UNAVAILABLE = "model_unavailable"
     INVALID_MODEL_RESPONSE = "invalid_model_response"
+    INPUT_TOO_LONG = "input_too_long"
+    INCOMPATIBLE_SCHEMA = "incompatible_schema"
     ANALYZER_ERROR = "analyzer_error"
     WORKER_ERROR = "worker_error"
     STORAGE_ERROR = "storage_error"
     INTERRUPTED = "interrupted"
+
+    @property
+    def transient(self) -> bool:
+        # При тайм-ауте неизвестно, завершилась ли операция у провайдера.
+        return self is JobErrorCode.MODEL_UNAVAILABLE
 
 
 def utc_now() -> str:

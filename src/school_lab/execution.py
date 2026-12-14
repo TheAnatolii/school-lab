@@ -8,18 +8,19 @@ import logging
 import math
 import multiprocessing
 import os
+import random
 import sqlite3
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Thread
 
 from .analysis import AnalysisService, PreparedAnalysis
-from .contracts import AnalysisProvenance, AnalysisReport
+from .contracts import AnalysisProvenance, AnalysisReport, Finding, make_report
 from .errors import (
     AnalyzerError, ConfigError, IdempotencyConflictError, IncompatibleSchemaError, InvalidReportError,
-    ModelUnavailableError, QueueFullError, StateError,
+    InputTooLongError, ModelUnavailableError, QueueFullError, StateError,
 )
 from .job import AnalysisJob, JobErrorCode, JobStatus
 from .models import Submission
@@ -35,6 +36,8 @@ class ExecutionLimits:
     concurrency_limit: int = 3
     queue_limit: int = 32
     timeout_seconds: float = 10
+    max_attempts: int = 3
+    backoff_seconds: float = 0.2
 
     def __post_init__(self) -> None:
         if type(self.concurrency_limit) is not int or self.concurrency_limit < 1:
@@ -44,6 +47,14 @@ class ExecutionLimits:
         if (type(self.timeout_seconds) not in (int, float)
                 or not math.isfinite(self.timeout_seconds) or self.timeout_seconds <= 0):
             raise ConfigError("timeout_seconds должен быть конечным положительным числом")
+        if type(self.max_attempts) is not int or not 1 <= self.max_attempts <= 20:
+            raise ConfigError("max_attempts должен быть целым от 1 до 20")
+        if (type(self.backoff_seconds) not in (int, float)
+                or not math.isfinite(self.backoff_seconds) or self.backoff_seconds < 0):
+            raise ConfigError("backoff_seconds должен быть конечным неотрицательным числом")
+
+    def delay(self, attempt: int, jitter: Callable[[], float]) -> float:
+        return min(30.0, self.backoff_seconds * 2 ** (attempt - 1)) * (0.5 + jitter() / 2)
 
 
 def _stop_when_supervisor_exits() -> None:
@@ -55,13 +66,30 @@ def _stop_when_supervisor_exits() -> None:
 
 def _error_code(error: Exception) -> JobErrorCode:
     cause = error.__cause__ if isinstance(error, AnalyzerError) else error
-    if isinstance(cause, (InvalidReportError, IncompatibleSchemaError)):
+    if isinstance(cause, IncompatibleSchemaError):
+        return JobErrorCode.INCOMPATIBLE_SCHEMA
+    if isinstance(cause, InputTooLongError):
+        return JobErrorCode.INPUT_TOO_LONG
+    if isinstance(cause, (InvalidReportError, json.JSONDecodeError)):
         return JobErrorCode.INVALID_MODEL_RESPONSE
     if isinstance(cause, TimeoutError):
         return JobErrorCode.TIMEOUT
     if isinstance(cause, (ModelUnavailableError, ConnectionError)):
         return JobErrorCode.MODEL_UNAVAILABLE
     return JobErrorCode.ANALYZER_ERROR
+
+
+def _review(analysis: PreparedAnalysis, code: JobErrorCode) -> AnalysisReport:
+    message = {
+        JobErrorCode.MODEL_UNAVAILABLE: "Модель недоступна.",
+        JobErrorCode.INVALID_MODEL_RESPONSE: "Структура ответа или ссылка на исходник некорректна.",
+        JobErrorCode.INPUT_TOO_LONG: "Вход превышает лимит контекста модели.",
+        JobErrorCode.INCOMPATIBLE_SCHEMA: "Версия схемы не поддерживается.",
+        JobErrorCode.TIMEOUT: "Истекло время ожидания анализа.",
+    }.get(code, "Не удалось выполнить анализ.")
+    finding = Finding("processing_error", None, (), message + " Требуется ручная проверка.")
+    return make_report(analysis.submission, analysis.context, analysis.analyzer.analyzer_id,
+                       analysis.analyzer.analyzer_version, (finding,), review_required=True)
 
 
 def _run_child(analysis: PreparedAnalysis, result_path: Path) -> None:
@@ -117,10 +145,12 @@ class JobExecutor:
     def __init__(
         self, state: SQLiteState, analysis: AnalysisService, limits: ExecutionLimits,
         provenance: Mapping[str, AnalysisProvenance] | None = None,
+        *, jitter: Callable[[], float] = random.random,
     ) -> None:
         self._state = state
         self._analysis = analysis
         self._limits = limits
+        self._jitter = jitter
         self._provenance = dict(provenance or {})
         self._pending: dict[str, PreparedAnalysis] = {}
         self._active: dict[str, tuple[asyncio.Event, asyncio.Task[None]]] = {}
@@ -154,33 +184,58 @@ class JobExecutor:
             cancelled = asyncio.Event()
             self._active[job_id] = (cancelled, asyncio.create_task(self._run(job_id, analysis, cancelled)))
 
+    async def _attempts(self, job_id: str, analysis: PreparedAnalysis,
+                        cancelled: asyncio.Event) -> AnalysisReport | JobErrorCode | None:
+        self._state.start(job_id)
+        attempt = 1
+        while True:
+            try:
+                outcome = await _run_process(analysis, cancelled, self._limits.timeout_seconds)
+            except Exception:
+                return JobErrorCode.WORKER_ERROR
+            if (not isinstance(outcome, JobErrorCode) or not outcome.transient
+                    or attempt >= self._limits.max_attempts):
+                return outcome
+            self._state.retry(job_id, outcome)
+            try:
+                await asyncio.wait_for(cancelled.wait(), self._limits.delay(attempt, self._jitter))
+            except TimeoutError:
+                pass
+            if cancelled.is_set():
+                return None
+            self._state.resume(job_id)
+            attempt += 1
+
     async def _run(self, job_id: str, analysis: PreparedAnalysis, cancelled: asyncio.Event) -> None:
+        def log_storage_failure() -> None:
+            _LOG.error(json.dumps({
+                "job_id": job_id, "correlation_id": job_id, "attempt_no": None, "duration_ms": None,
+                "status": "persistence_failed", "error_code": JobErrorCode.STORAGE_ERROR,
+                "analyzer_version": analysis.analyzer.analyzer_version,
+            }))
+
         try:
             if cancelled.is_set():
                 self._state.cancel(job_id)
                 return
-            self._state.start(job_id)
+            outcome = await self._attempts(job_id, analysis, cancelled)
             try:
-                outcome = await _run_process(analysis, cancelled, self._limits.timeout_seconds)
-            except Exception:
-                outcome = JobErrorCode.WORKER_ERROR
-            if outcome is None:
-                self._state.cancel(job_id)
-            elif isinstance(outcome, JobErrorCode):
-                self._state.fail(job_id, outcome)
-            else:
-                try:
+                if outcome is None:
+                    self._state.cancel(job_id)
+                elif isinstance(outcome, JobErrorCode):
+                    self._state.fail(job_id, outcome, _review(analysis, outcome))
+                else:
                     self._state.succeed(job_id, outcome)
-                except (sqlite3.Error, StateError, ValueError):
-                    self._state.fail(job_id, JobErrorCode.STORAGE_ERROR)
+            except (sqlite3.Error, StateError, ValueError):
+                self._state.fail(job_id, JobErrorCode.STORAGE_ERROR)
         except asyncio.CancelledError:
             try:
                 self._state.cancel(job_id)
             except (sqlite3.Error, StateError):
-                _LOG.error("cannot persist cancellation job_id=%s", job_id)
+                log_storage_failure()
             raise
         except (sqlite3.Error, StateError):
-            _LOG.error("cannot persist job state job_id=%s", job_id)
+            log_storage_failure()
         finally:
             self._active.pop(job_id)
             self._dispatch()

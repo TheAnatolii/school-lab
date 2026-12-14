@@ -6,7 +6,7 @@ import math
 import re
 from datetime import datetime
 
-from .contracts import AnalysisContext, AnalysisReport, Evidence, Finding
+from .contracts import AnalysisContext, AnalysisReport, Criterion, Evidence, Finding
 from .errors import InvalidReportError
 from .models import Submission
 from .textutil import split_lines
@@ -59,6 +59,19 @@ def report_problems(report: object, submission: Submission, context: AnalysisCon
         if not isinstance(finding.evidence, tuple):
             problems.append("evidence: ожидается tuple")
             continue
+        if not isinstance(finding.criteria, tuple) or not all(isinstance(c, Criterion) for c in finding.criteria):
+            problems.append("criteria: ожидается tuple критериев")
+        elif finding.criteria:
+            if [c.requirement_id for c in finding.criteria] != [r.id for r in context.assignment.requirements]:
+                problems.append("criteria: несовпадение с рубрикой")
+            for criterion in finding.criteria:
+                index = criterion.evidence_index
+                if criterion.status == "insufficient_evidence":
+                    if index is not None or not report.review_required:
+                        problems.append("недостаточно оснований, требуется ручной разбор")
+                elif (criterion.status not in ("keyword_found", "citation_found")
+                      or type(index) is not int or not 0 <= index < len(finding.evidence)):
+                    problems.append("criteria: неверный статус или ссылка на evidence")
         for ev in finding.evidence:
             if not isinstance(ev, Evidence):
                 problems.append("ожидается Evidence")

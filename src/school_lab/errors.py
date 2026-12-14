@@ -99,6 +99,10 @@ class ModelUnavailableError(SchoolLabError):
     """Адаптер не смог обратиться к модели."""
 
 
+class InputTooLongError(SchoolLabError):
+    """Вход превышает бюджет модели."""
+
+
 class QueueFullError(SchoolLabError):
     """Все места исполнения и ожидания заняты."""
 

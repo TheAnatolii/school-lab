@@ -5,12 +5,35 @@ from __future__ import annotations
 import re
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
+from enum import StrEnum
 from typing import Any, Literal, Protocol, runtime_checkable
 from uuid import uuid4
 
 from .errors import ConfigError
 from .hashing import hash_config
 from .models import Assignment, Submission
+
+
+class Outcome(StrEnum):
+    NO_ISSUE = "no_issue"
+    NEEDS_CLARIFICATION = "needs_clarification"
+    POLICY_VIOLATION = "policy_violation"
+
+
+@dataclass(frozen=True, slots=True)
+class TeacherDecision:
+    decision_id: str
+    report_id: str
+    teacher_id: str
+    outcome: Outcome
+    rationale: str
+    created_at: str
+
+    def __post_init__(self) -> None:
+        if not isinstance(self.outcome, Outcome):
+            raise ValueError("неизвестное решение")
+        if self.outcome == Outcome.POLICY_VIOLATION and not self.rationale.strip():
+            raise ValueError("для policy_violation требуется обоснование")
 
 
 @dataclass(frozen=True, slots=True)
@@ -27,6 +50,14 @@ class Finding:
     score: float | None
     evidence: tuple[Evidence, ...]
     explanation: str
+    criteria: tuple[Criterion, ...] = ()
+
+
+@dataclass(frozen=True, slots=True)
+class Criterion:
+    requirement_id: str
+    status: Literal["keyword_found", "citation_found", "insufficient_evidence"]
+    evidence_index: int | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -49,7 +80,7 @@ class AnalysisReport:
         """Восстановить типы вложенных полей из сохранённого JSON отчёта."""
         findings = tuple(
             Finding(item["kind"], item["score"], tuple(Evidence(**ev) for ev in item["evidence"]),
-                    item["explanation"])
+                    item["explanation"], tuple(Criterion(**c) for c in item.get("criteria", ())))
             for item in data["findings"]
         )
         return cls(**{**data, "findings": findings})

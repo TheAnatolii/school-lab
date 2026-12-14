@@ -151,6 +151,15 @@ class RetryTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(result.status, JobStatus.CANCELLED)
             self.assertEqual(run.await_count, 1)
 
+    async def test_job_timeout_includes_retry_delay(self):
+        with patch("school_lab.execution._run_process", return_value=JobErrorCode.MODEL_UNAVAILABLE) as run:
+            _, job = self.launch(analysis_service(), backoff_seconds=20, timeout_seconds=0.1)
+            await until(lambda: self.store.get_job(job.job_id).status == JobStatus.TIMED_OUT, timeout=2)
+        self.assertEqual(run.await_count, 1)
+        self.assertEqual(self.store.get_job(job.job_id).error_code, JobErrorCode.TIMEOUT)
+        self.assertEqual(self.store.attempts(job.job_id)[0]["error_code"], "model_unavailable")
+        self.assertEqual(diagnostics(self.path)["retries"], 0)
+
     async def test_exhaustion_and_sanitized_event_log(self):
         service = analysis_service(ControlledAdapter(actions={self.item.submission_id: "unavailable"}))
         with self.assertLogs("school_lab.state", level="INFO") as events:

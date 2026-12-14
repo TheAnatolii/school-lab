@@ -4,9 +4,13 @@ from __future__ import annotations
 
 import math
 from collections.abc import Iterable
+from typing import TYPE_CHECKING
 
 from ..errors import ConfigError
 from .features import CodeFeatures
+
+if TYPE_CHECKING:
+    from scipy.sparse import csr_matrix
 
 
 def jaccard(left: CodeFeatures, right: CodeFeatures) -> float | None:
@@ -56,7 +60,7 @@ class TfidfMethod:
         self.assignment_configs = assignment_configs
         return self
 
-    def transform(self, records: Iterable[CodeFeatures]):
+    def transform(self, records: Iterable[CodeFeatures]) -> csr_matrix:
         if self.vectorizer is None:
             raise ConfigError("TF-IDF: сначала выполните fit на наборе настройки")
         records = list(records)
@@ -67,7 +71,7 @@ class TfidfMethod:
         return self.vectorizer.transform([r.tokens for r in records])
 
     @staticmethod
-    def cosine(left, right) -> float | None:
+    def cosine(left: csr_matrix, right: csr_matrix) -> float | None:
         if left.nnz == 0 or right.nnz == 0:
             return None
         value = min(1.0, max(0.0, float(left.multiply(right).sum())))

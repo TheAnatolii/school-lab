@@ -89,6 +89,28 @@ class CliTests(unittest.TestCase):
                 self.assertIn("--processing-version", err)
                 self.assertFalse(out_dir.exists())
 
+    def test_corpus_rejects_input_alias_before_writing_either_file(self) -> None:
+        for name in ("raw.jsonl", "manifest.json"):
+            target = self.dir / name
+            target.hardlink_to(self.sub)
+            before = self.sub.read_bytes()
+            with self.subTest(name=name):
+                code, out, err = self.run_cli("corpus", str(self.sub), "--out", str(self.dir))
+                self.assertEqual((code, out), (2, ""))
+                self.assertIn("совпадает", err)
+                self.assertEqual(self.sub.read_bytes(), before)
+            target.unlink()
+
+    def test_import_continues_after_corrupt_bytes_and_decoder_limits(self) -> None:
+        self.sub.write_bytes(b'{"text":"\xff"}\n' + b"[" * 15000 + b"\n" + b"1" * 5000
+                             + b"\n" + line(submission_id="last").encode())
+        code, out, err = self.run_cli("import", str(self.sub))
+        self.assertEqual((code, err), (1, ""))
+        result = json.loads(out)
+        self.assertEqual(result["accepted"], ["last"])
+        self.assertEqual([e["line"] for e in result["errors"]], [1, 2, 3])
+        self.assertTrue(all(e["kind"] == "format" for e in result["errors"]))
+
 
 if __name__ == "__main__":
     unittest.main()

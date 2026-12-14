@@ -218,7 +218,12 @@ class JobExecutor:
             if cancelled.is_set():
                 self._state.cancel(job_id)
                 return
-            outcome = await self._attempts(job_id, analysis, cancelled)
+            # Время в очереди не входит в бюджет. Попытки и паузы делят один дедлайн.
+            try:
+                async with asyncio.timeout(self._limits.timeout_seconds):
+                    outcome = await self._attempts(job_id, analysis, cancelled)
+            except TimeoutError:
+                outcome = JobErrorCode.TIMEOUT
             try:
                 if outcome is None:
                     self._state.cancel(job_id)

@@ -9,11 +9,12 @@ import os
 import sqlite3
 import sys
 from collections.abc import Sequence
+from pathlib import Path
 from typing import Any
 
 from .analysis import AnalysisService
 from .assignments import load_assignments
-from .corpus import DEFAULT_PROCESSING_VERSION, write_corpus
+from .corpus import DEFAULT_PROCESSING_VERSION, MANIFEST_FILE, RAW_FILE, write_corpus
 from .errors import ConfigError, SchoolLabError
 from .importer import ImportReport, import_source
 from .intake import IntakeService
@@ -72,7 +73,7 @@ def build_parser() -> argparse.ArgumentParser:
     serve.add_argument("--port", type=int, default=8000)
     serve.add_argument("--concurrency-limit", type=int, default=3)
     serve.add_argument("--queue-limit", type=int, default=32)
-    serve.add_argument("--timeout", type=float, default=10, help="тайм-аут исполнения в секундах")
+    serve.add_argument("--timeout", type=float, default=10, help="общий тайм-аут выполнения с повторами в секундах")
     serve.add_argument("--max-attempts", type=int, default=3)
     serve.add_argument("--backoff", type=float, default=0.2, help="начальная задержка повтора в секундах")
     _analysis_options(serve)
@@ -135,9 +136,18 @@ def _cmd_analyze(args: argparse.Namespace) -> int:
     return 1 if report.errors or result.failures else 0
 
 
+def _check_output(output: Path, *inputs: str | None) -> None:
+    if output.exists():
+        for path in inputs:
+            if path and Path(path).exists() and output.samefile(path):
+                raise ConfigError(f"--out совпадает с входным файлом: {path}")
+
+
 def _cmd_corpus(args: argparse.Namespace) -> int:
     if not args.processing_version.strip():
         raise ConfigError("--processing-version: укажите непустую версию обработки")
+    for filename in (RAW_FILE, MANIFEST_FILE):
+        _check_output(Path(args.out) / filename, args.path)
     _, repository, report = _ingest(args.path)
     manifest = write_corpus(repository.all(), args.out, args.processing_version)
     _dump({"corpus_hash": manifest.corpus_hash, "records": len(manifest.entries), "out": args.out,
@@ -147,7 +157,6 @@ def _cmd_corpus(args: argparse.Namespace) -> int:
 
 def _cmd_similarity(args: argparse.Namespace) -> int:
     from contextlib import nullcontext
-    from pathlib import Path
     from .similarity import SimilarityService, stream_features
     from .similarity.methods import TfidfMethod
 
@@ -155,10 +164,8 @@ def _cmd_similarity(args: argparse.Namespace) -> int:
     if args.method == "tfidf" and not fit_path:
         raise ConfigError("TF-IDF требует --fit-path: отдельный набор настройки")
     output = Path(args.out) if args.out else None
-    if output is not None and output.exists():
-        for path in (args.path, args.assignments, fit_path):
-            if path and Path(path).exists() and output.samefile(path):
-                raise ConfigError(f"--out совпадает с входным файлом: {path}")
+    if output is not None:
+        _check_output(output, args.path, args.assignments, fit_path)
 
     assignments = load_assignments(args.assignments)
     errors = []
@@ -246,13 +253,17 @@ def _cmd_serve(args: argparse.Namespace) -> int:
         raise ConfigError("--port должен быть числом от 0 до 65535")
     registry = default_registry()
     configs = _analysis_configs(args)
-    metadata = {MODEL_STUB_ID: AnalysisProvenance(model_version="local-stub-v1")}
+    metadata = {MODEL_STUB_ID: AnalysisProvenance(
+        model_version="local-stub-v1", mlflow_run_uri=os.getenv("SCHOOL_STUB_RUN_URI"),
+    )}
     if endpoint := os.getenv("SCHOOL_MODEL_URL"):
         model = ChatProvider(endpoint, os.getenv("SCHOOL_MODEL_NAME", ""))
         registry.register(PROVIDER_ID, lambda config: create_provider_analyzer(config, model))
         configs[PROVIDER_ID] = {"mode": "llm", "prompt_template_version": PROMPT_VERSION,
                                 "config_version": sha256_hex(endpoint)}
-        metadata[PROVIDER_ID] = AnalysisProvenance(model_version=model.model)
+        metadata[PROVIDER_ID] = AnalysisProvenance(
+            model_version=model.model, mlflow_run_uri=os.getenv("SCHOOL_MODEL_RUN_URI"),
+        )
     logging.basicConfig(format="%(message)s")
     logging.getLogger("school_lab.state").setLevel(logging.INFO)
     app = create_app(

@@ -4,8 +4,11 @@ from __future__ import annotations
 
 
 def split_lines(content: str) -> list[str]:
-    """Строки в исходной нумерации (1..N). Завершающий перевод строки не даёт лишней строки."""
-    return content.splitlines()
+    """Нумерация как у tokenize после нормализации LF, CRLF и CR."""
+    if not content:
+        return []
+    normalized = content.replace("\r\n", "\n").replace("\r", "\n")
+    return normalized.removesuffix("\n").split("\n")
 
 
 def is_blank(line: str) -> bool:

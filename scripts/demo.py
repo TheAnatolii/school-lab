@@ -22,7 +22,7 @@ def server(directory):
         port = sock.getsockname()[1]
     command = [sys.executable, "-m", "school_lab", "serve", "--assignments", str(EXAMPLES / "assignments.json"),
                "--auth", "auth.json", "--db", "demo.sqlite3", "--port", str(port)]
-    env = {k: v for k, v in os.environ.items() if not k.startswith("SCHOOL_MODEL_")}
+    env = {k: v for k, v in os.environ.items() if not k.startswith(("SCHOOL_MODEL_", "SCHOOL_STUB_"))}
     process = subprocess.Popen(command, cwd=directory, env=env)
     try:
         for _ in range(150):

@@ -17,9 +17,13 @@ REQUIRED_FIELDS = frozenset({
 })
 AI_FIELDS = frozenset({"used", "tool", "purpose", "verified_by_student"})
 _SURROGATE = re.compile(r"[\ud800-\udfff]")
+_OFFSET = re.compile(r"[+-]\d{2}:?(\d{2})(?::?(\d{2}))?(?:[.,]\d+)?$")
 
 
 def decode_json(line: str) -> object:
+    if not line.isascii() and _SURROGATE.search(line):
+        raise FormatError([Issue(ErrorCode.INVALID_JSON, "$", "строка JSON должна кодироваться в UTF-8")])
+
     def pairs_hook(pairs: list[tuple[str, object]]) -> dict[str, object]:
         result: dict[str, object] = {}
         for key, value in pairs:
@@ -37,6 +41,8 @@ def decode_json(line: str) -> object:
         return json.loads(line, object_pairs_hook=pairs_hook, parse_constant=reject_constant)
     except json.JSONDecodeError as exc:
         raise FormatError([Issue(ErrorCode.INVALID_JSON, "$", f"ошибка JSON: {exc.msg}, столбец {exc.colno}")]) from exc
+    except (RecursionError, ValueError) as exc:
+        raise FormatError([Issue(ErrorCode.INVALID_JSON, "$", "слишком глубокая вложенность или длинное число")]) from exc
 
 
 def parse_submission_line(line: str) -> Submission:
@@ -91,6 +97,9 @@ def parse_submission(data: object) -> Submission:
         else:
             if parsed.tzinfo is None or parsed.utcoffset() is None:
                 issues.append(Issue(ErrorCode.MISSING_TIMEZONE, "submitted_at", "часовой пояс обязателен"))
+            elif (offset := _OFFSET.search(timestamp)) and any(int(part) >= 60 for part in offset.groups("0")):
+                # fromisoformat автоматически переносит 60 минут в следующий час.
+                issues.append(Issue(ErrorCode.INVALID_TIMESTAMP, "submitted_at", "неверное смещение часового пояса"))
     if "ai_declaration" in data:
         raw = data["ai_declaration"]
         if not isinstance(raw, Mapping):

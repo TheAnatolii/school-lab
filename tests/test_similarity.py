@@ -335,6 +335,11 @@ class ExperimentTests(unittest.TestCase):
         self.assertGreaterEqual(len(pairs), 40)
         self.assertGreaterEqual(sum(p['template_only'] for p in pairs), 5)
         validate_split(records, provenance, pairs, split)
+        for bad_provenance, bad_pairs in (([{}], pairs), (provenance, [None]),
+                                          (provenance, [{**pairs[0], 'left_id': []}]),
+                                          ([{**provenance[0], 'template_only_source': 1}], pairs)):
+            with self.assertRaises(ConfigError):
+                validate_split(records, bad_provenance, bad_pairs, split)
         split['families']['eval'].append(split['families']['tune'][0])
         with self.assertRaisesRegex(ConfigError, 'утечка'):
             validate_split(records, provenance, pairs, split)

@@ -32,6 +32,8 @@ class ParsingTests(unittest.TestCase):
             ('submission_id', 5, 'invalid_type'), ('text', [], 'invalid_type'),
             ('code', None, 'invalid_type'), ('submitted_at', 1, 'invalid_type'),
             ('submitted_at', 'вчера', 'invalid_timestamp'),
+            ('submitted_at', '2026-09-10T10:00:00+00:60', 'invalid_timestamp'),
+            ('submitted_at', '2026-09-10T10:00:00-0361', 'invalid_timestamp'),
             ('submitted_at', '2026-09-10T10:00:00', 'missing_timezone'),
             ('schema_version', True, 'invalid_type'), ('schema_version', 1.0, 'invalid_type'),
             ('schema_version', 2, 'unsupported_version'), ('grade', 5, 'unknown_field'),

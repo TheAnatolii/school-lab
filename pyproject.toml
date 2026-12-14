@@ -23,3 +23,6 @@ where = ["src"]
 
 [tool.setuptools.package-data]
 school_lab = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

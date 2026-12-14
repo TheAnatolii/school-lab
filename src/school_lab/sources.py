@@ -59,7 +59,8 @@ class JsonlSource:
     def open(self) -> Iterator[Iterator[SourceRecord]]:
         if self._active:
             raise RuntimeError("источник уже открыт")
-        handle = self.path.open("r", encoding="utf-8", newline="")
+        # Отложить ошибку UTF-8 до разбора конкретной строки, сохранив соседние записи.
+        handle = self.path.open("r", encoding="utf-8", errors="surrogateescape", newline="")
         self._active = True
         iterator = _json_records(handle)
         try:

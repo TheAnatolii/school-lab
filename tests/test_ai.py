@@ -27,6 +27,11 @@ class ConfigTests(unittest.TestCase):
 
 
 class PipelineTests(unittest.TestCase):
+    def test_evidence_matches_python_lines_with_unicode_separator_in_comment(self):
+        item = submission(code="# заметка\u2028ещё текст\r\ndef solve(data): pass\r")
+        report = create_baseline_analyzer().analyze(item, context())
+        self.assertEqual(report.findings[0].evidence[0].start_line, 2)
+
     def test_new_rubric_criterion_changes_hash_and_needs_evidence(self):
         original = context()
         rubric = original.assignment.requirements + (Requirement("R4", "Есть пример вызова", ("print(solve(",)),)

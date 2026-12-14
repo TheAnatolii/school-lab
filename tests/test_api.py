@@ -2,13 +2,16 @@ import asyncio
 import importlib.util
 import json
 import multiprocessing
+import os
 import tempfile
 import unittest
 from pathlib import Path
 from urllib.parse import unquote
+from unittest.mock import patch
 
 from school_lab.ai.analyzers import create_model_stub_analyzer
 from school_lab.auth import Principal, load_principals
+from school_lab.cli import main
 from school_lab.contracts import AnalysisProvenance
 from school_lab.errors import ConfigError
 from school_lab.execution import ExecutionLimits
@@ -65,6 +68,24 @@ class HttpTests(unittest.IsolatedAsyncioTestCase):
 
     def app(self, **options):
         return create_app(self.database, provider(), self.auth, **options)
+
+    async def test_server_links_each_analyzer_to_its_own_run(self):
+        config = {"SCHOOL_MODEL_URL": "https://provider.invalid/chat", "SCHOOL_MODEL_NAME": "external-v1",
+                  "SCHOOL_MODEL_RUN_URI": "runs:/external/model", "SCHOOL_STUB_RUN_URI": "runs:/local"}
+        with (patch.dict(os.environ, config), patch("school_lab.auth.load_principals", return_value=self.auth),
+              patch("school_lab.cli.load_assignments", return_value=provider()), patch("uvicorn.run") as run):
+            self.assertEqual(main(["serve", "--auth", "profiles", "--assignments", "tasks",
+                                   "--db", str(self.database)]), 0)
+        app = run.call_args.args[0]
+        async with app.router.lifespan_context(app):
+            await http(app, "POST", "/submissions", body=payload())
+            with patch("school_lab.execution._run_process", return_value=None):
+                for name, uri in (("model-http", "runs:/external/model"), ("model-stub", "runs:/local")):
+                    status, job = await http(app, "POST", "/submissions/s-1/analysis",
+                                             body={"analyzer_id": name}, key=name)
+                    self.assertEqual(status, 202)
+                    self.assertEqual(job["provenance"]["mlflow_run_uri"], uri)
+                    await http(app, "POST", f"/jobs/{job['job_id']}/cancel")
 
     async def test_teacher_history_and_student_feedback_survive_restart(self):
         app = self.app()

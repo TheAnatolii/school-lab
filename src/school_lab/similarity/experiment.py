@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import math
 import platform
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from importlib.metadata import version
 from pathlib import Path
@@ -14,12 +15,12 @@ from ..errors import ConfigError
 from ..hashing import hash_config, sha256_hex
 from ..parsing import decode_json
 from ..sources import JsonlSource
-from .features import FEATURE_VERSION, FeatureConfig, stream_features
+from .features import FEATURE_VERSION, CodeFeatures, FeatureConfig, stream_features
 from .methods import PAIR_FEATURE_NAMES, TfidfMethod, pair_features, validate_probability
 from .service import SimilarityService
 
 
-def save_json(path: Path, payload) -> None:
+def save_json(path: Path, payload: object) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True, allow_nan=False) + '\n',
                     encoding='utf-8')
@@ -61,7 +62,16 @@ def choose_threshold(labels: list[bool], scores: list[float | None]) -> float:
     return max(candidates, key=lambda threshold: (metrics(labels, predict(scores, threshold))['f1'], threshold))
 
 
-def validate_split(records, provenance, pairs, split: object) -> None:
+def _rows(name: str, data: object, fields: tuple[str, ...]) -> list[dict]:
+    if not isinstance(data, list) or not all(
+        isinstance(row, dict) and all(isinstance(row.get(k), str) and row[k].strip() for k in fields)
+        for row in data
+    ):
+        raise ConfigError(f'{name}.json: нужны записи с непустыми полями {", ".join(fields)}')
+    return data
+
+
+def validate_split(records: Mapping[str, CodeFeatures], provenance: object, pairs: object, split: object) -> None:
     """Защита от случайного изменения семейства, метки и происхождения пары."""
     families = split.get('families') if isinstance(split, dict) else None
     if not isinstance(families, dict):
@@ -74,6 +84,11 @@ def validate_split(records, provenance, pairs, split: object) -> None:
         family_sets[name] = set(values)
     tune, evaluation = family_sets['tune'], family_sets['eval']
 
+    provenance = _rows('provenance', provenance, ('submission_id', 'assignment_id', 'family_id', 'split'))
+    pairs = _rows('pairs', pairs, ('left_id', 'right_id', 'split'))
+    if any('parent_id' not in p or (p['parent_id'] is not None and not isinstance(p['parent_id'], str))
+           or type(p.get('template_only_source')) is not bool for p in provenance):
+        raise ConfigError('provenance.json: неверный parent_id или template_only_source')
     by_id = {p['submission_id']: p for p in provenance}
     if len(by_id) != len(provenance) or set(by_id) != set(records):
         raise ConfigError('provenance должен однозначно покрывать все сдачи')
@@ -101,7 +116,7 @@ def validate_split(records, provenance, pairs, split: object) -> None:
         seen.add(key)
         if a['split'] != b['split'] or a['split'] != pair['split']:
             raise ConfigError('пара пересекает tune и eval')
-        if type(pair['derivation_relation']) is not bool or type(pair['template_only']) is not bool:
+        if type(pair.get('derivation_relation')) is not bool or type(pair.get('template_only')) is not bool:
             raise ConfigError('метки пары должны быть bool')
         if pair['derivation_relation'] != (a['family_id'] == b['family_id']):
             raise ConfigError('derivation_relation расходится с происхождением')
@@ -114,7 +129,7 @@ class PairClassifier:
     estimator: object
 
     @classmethod
-    def fit(cls, features, labels, seed: int):
+    def fit(cls, features: Sequence[Sequence[float]], labels: Sequence[bool], seed: int) -> PairClassifier:
         from sklearn.linear_model import LogisticRegression
         if len(set(labels)) != 2:
             raise ConfigError('для обучения нужны оба класса')
@@ -122,7 +137,7 @@ class PairClassifier:
         estimator.fit(features, labels)
         return cls(estimator)
 
-    def probabilities(self, rows) -> list[float]:
+    def probabilities(self, rows: Sequence[Sequence[float]]) -> list[float]:
         import numpy as np
         try:
             result = np.asarray(self.estimator.predict_proba(rows))

@@ -32,7 +32,7 @@ class PairReport:
     explanation: str
     analyzer_version: str = "2.0.0"
 
-    def to_dict(self):
+    def to_dict(self) -> dict[str, object]:
         return asdict(self)
 
 
